@@ -9,6 +9,7 @@ _render_cache_3d/
 
 # Vídeos grandes (ultrapassam limite do GitHub)
 *.mp4
+!Casa da Praia/09_VID_apresentacao_ambientes.mp4
 
 # Python
 __pycache__/
