@@ -31,12 +31,13 @@ Amostra real gerada pelos agentes do **ARQUITE** na pasta [`Casa da Praia/`](./C
 
 ![Fachada Principal — Casa da Praia](./Casa%20da%20Praia/portfolio/01_HERO_Fachada_Golden_Hour.png)
 
-<video src="./Casa%20da%20Praia/09_VID_apresentacao_ambientes.mp4" controls width="100%" poster="./Casa%20da%20Praia/portfolio/01_HERO_Fachada_Golden_Hour.png">
-  Seu visualizador não suporta reprodução embutida de vídeo. Clique no link abaixo para assistir.
-</video>
+### 📸 Galeria da Fachada (Manhã, Tarde e Noite)
 
-- 🎥 **[Assistir ao vídeo de exemplo (`09_VID_apresentacao_ambientes.mp4`)](./Casa%20da%20Praia/09_VID_apresentacao_ambientes.mp4)**
-- 🌐 **[Ver portfólio completo e demais arquivos em `Casa da Praia/`](./Casa%20da%20Praia/portfolio/Portfolio_Apresentacao_Cliente.html)**
+| Período | Vista Esquerda | Vista Central | Vista Direita |
+| :--- | :---: | :---: | :---: |
+| **☀️ Manhã** | ![Fachada Esquerda Manhã](./Casa%20da%20Praia/fachada/Fachada_01_Esquerda_Manha.png) | ![Fachada Centro Manhã](./Casa%20da%20Praia/fachada/Fachada_02_Centro_Manha.png) | ![Fachada Direita Manhã](./Casa%20da%20Praia/fachada/Fachada_03_Direita_Manha.png) |
+| **🌅 Tarde (Golden Hour)** | ![Fachada Esquerda Tarde](./Casa%20da%20Praia/fachada/Fachada_04_Esquerda_Tarde.png) | ![Fachada Centro Tarde](./Casa%20da%20Praia/fachada/Fachada_05_Centro_Tarde.png) | ![Fachada Direita Tarde](./Casa%20da%20Praia/fachada/Fachada_06_Direita_Tarde.png) |
+| **🌙 Noite (Cênica)** | ![Fachada Esquerda Noite](./Casa%20da%20Praia/fachada/Fachada_07_Esquerda_Noite.png) | ![Fachada Centro Noite](./Casa%20da%20Praia/fachada/Fachada_08_Centro_Noite.png) | ![Fachada Direita Noite](./Casa%20da%20Praia/fachada/Fachada_09_Direita_Noite.png) |
 
 ---
 
@@ -49,29 +50,44 @@ Para aproveitar o pipeline completo (CAD 2D, 3D, renders e vídeos), recomenda-s
 - **Blender 5.x** (para modelagem 3D automatizada, biblioteca de objetos, renders de cômodos, fachada e animação);
 - **FFmpeg** (para composição, colorização e masterização dos vídeos finais).
 
-### 2. Como instalar as skills no seu Harness (Multi-Harness)
+### 2. Como instalar a partir do GitHub
+
+Repositório oficial: **[https://github.com/tiagotouso/ARQUITE/tree/main](https://github.com/tiagotouso/ARQUITE/tree/main)**
+
+#### Passo 1 — Clonar o repositório via Git
+No terminal (PowerShell, CMD, Bash ou Terminal do macOS/Linux), execute:
+
+```bash
+git clone https://github.com/tiagotouso/ARQUITE.git
+cd ARQUITE
+```
+
+> 💡 **Não tem Git instalado?** Acesse [github.com/tiagotouso/ARQUITE](https://github.com/tiagotouso/ARQUITE/tree/main), clique no botão verde **`<> Code`** → **`Download ZIP`** e extraia a pasta no seu computador.
+
+#### Passo 2 — Instalar as dependências Python básicas
+```bash
+pip install pillow numpy
+```
+
+#### Passo 3 — Ativar as skills no seu Harness (Multi-Harness)
 
 Você pode usar o **ARQUITE** de duas formas:
 
-#### Opção A — Direto na pasta do repositório (Recomendado)
-1. Clone ou baixe este repositório em sua máquina.
-2. Abra a pasta raiz do **ARQUITE** no seu harness preferido (**Antigravity**, **Claude Code**, **OpenAI Codex / GPT**, **Cursor**, **Windsurf**, etc.).
-3. O diretório `.agents/skills/` é descoberto automaticamente pelo harness e as 33 skills `arquite-*` já ficam prontas para uso imediato.
+##### Opção A — Direto na pasta clonada (Recomendado)
+1. Abra a pasta `ARQUITE` clonada no seu harness preferido (**Antigravity**, **Claude Code**, **OpenAI Codex / GPT**, **Cursor**, **Windsurf**, etc.).
+2. O diretório `.agents/skills/` é descoberto automaticamente e as **33 skills `arquite-*`** já ficam prontas para uso imediato.
 
-#### Opção B — Instalação global no Harness (usar em qualquer pasta)
-Copie as pastas `arquite-*` de `.agents/skills/` para o diretório de skills do seu agente:
+##### Opção B — Instalação global no Harness (usar em qualquer pasta)
+Dentro da pasta `ARQUITE`, copie as pastas `arquite-*` de `.agents/skills/` para o diretório global de skills do seu agente:
 
 | Harness / Agente | Caminho das Skills (Global) | Comando rápido (Windows PowerShell) |
 | :--- | :--- | :--- |
 | **Antigravity (`agy`) / Padrão `.agents`** | `~/.agents/skills/` | `Copy-Item ".agents\skills\arquite-*" "$env:USERPROFILE\.agents\skills\" -Recurse -Force` |
 | **Claude Code** | `~/.claude/skills/` *(ou `.claude/skills/` no projeto)* | `Copy-Item ".agents\skills\arquite-*" "$env:USERPROFILE\.claude\skills\" -Recurse -Force` |
 | **Codex / GPT** | `~/.codex/skills/` *(ou `.agents/skills/` no workspace)* | `Copy-Item ".agents\skills\arquite-*" "$env:USERPROFILE\.codex\skills\" -Recurse -Force` |
-| **Cursor / Windsurf** | Workspace `.agents/skills/` | Abra a pasta do ARQUITE como workspace ou referencie `.agents/skills/` nas regras. |
+| **Cursor / Windsurf** | Workspace `.agents/skills/` | Abra a pasta `ARQUITE` como workspace ou referencie `.agents/skills/` nas regras. |
 
-> 💡 **Dica:** Para garantir que os scripts Python de imagem e planta funcionem sem erro, instale as dependências básicas:
-> ```powershell
-> pip install pillow numpy
-> ```
+> 💡 **Em Linux / macOS**, use `mkdir -p ~/.agents/skills && cp -r .agents/skills/arquite-* ~/.agents/skills/` (ajustando o destino para `~/.claude/skills/` ou `~/.codex/skills/` conforme o harness).
 
 ### 3. Programas recomendados para visualizar os arquivos gerados
 Para conseguir abrir, navegar e conferir todos os arquivos que o **ARQUITE** gera (3D, plantas técnicas, simuladores interativos e vídeos), instale as ferramentas gratuitas abaixo:
