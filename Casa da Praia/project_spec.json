@@ -1,0 +1,1973 @@
+{
+  "project_name": "Casa de Praia em Condominio 10x30 - Lazer na Frente, Garagem 2 Carros, Gourmet Blindex e 4 Suites nos Fundos",
+  "wall_material": "reboco_praia",
+  "right_corridor_floor": "grama",
+  "beach_house_features": {
+    "perimeter_wall_height": 1.0,
+    "perimeter_wall_style": "cerca_praiana",
+    "car_gate": {
+      "x1": 0.5,
+      "x2": 5.3,
+      "y": 0.0,
+      "height": 1.0,
+      "material": "madeira_natural"
+    },
+    "pedestrian_gate": {
+      "x1": 7.6,
+      "x2": 8.6,
+      "y": 0.0,
+      "height": 1.0,
+      "material": "madeira_natural"
+    },
+    "blindex_panels": [
+      {
+        "id": "blindex_gourmet_oeste",
+        "wall_type": "v",
+        "x": 1.2,
+        "y1": 11.8,
+        "y2": 16.8,
+        "z1": 0.06,
+        "z2": 2.46
+      },
+      {
+        "id": "blindex_gourmet_sul_esq",
+        "wall_type": "h",
+        "y": 11.3,
+        "x1": 1.5,
+        "x2": 3.25,
+        "z1": 0.06,
+        "z2": 2.46
+      }
+    ],
+    "outdoor_shower": {
+      "x1": 6.55,
+      "y1": 9.85,
+      "x2": 7.4,
+      "y2": 10.95,
+      "wall_side": "+x"
+    }
+  },
+  "lot": {
+    "width": 10.0,
+    "length": 30.0,
+    "wall_thickness": 0.15
+  },
+  "house_bounds": {
+    "x_min": 1.2,
+    "x_max": 9.2,
+    "y_min": 11.3,
+    "y_max": 28.2
+  },
+  "walls_h": [
+    {
+      "id": "wh_lot_south",
+      "x1": 0.0,
+      "x2": 10.0,
+      "y": 0.0,
+      "t": 0.15,
+      "is_perimeter": true,
+      "height": 1.0
+    },
+    {
+      "id": "wh_lot_north",
+      "x1": 0.0,
+      "x2": 10.0,
+      "y": 29.85,
+      "t": 0.15,
+      "is_perimeter": true,
+      "height": 1.0
+    },
+    {
+      "id": "wh_bext_sul",
+      "x1": 7.45,
+      "x2": 9.2,
+      "y": 8.95,
+      "t": 0.15
+    },
+    {
+      "id": "wh_gourmet_sul",
+      "x1": 1.2,
+      "x2": 9.2,
+      "y": 11.3,
+      "t": 0.15
+    },
+    {
+      "id": "wh_gourmet_suites",
+      "x1": 1.2,
+      "x2": 9.2,
+      "y": 17.35,
+      "t": 0.15
+    },
+    {
+      "id": "wh_s1_b1",
+      "x1": 1.2,
+      "x2": 4.65,
+      "y": 21.2,
+      "t": 0.15
+    },
+    {
+      "id": "wh_b1_b2",
+      "x1": 1.2,
+      "x2": 4.65,
+      "y": 22.7,
+      "t": 0.15
+    },
+    {
+      "id": "wh_b2_s2",
+      "x1": 1.2,
+      "x2": 4.65,
+      "y": 24.2,
+      "t": 0.15
+    },
+    {
+      "id": "wh_s3_b3",
+      "x1": 5.75,
+      "x2": 9.2,
+      "y": 21.2,
+      "t": 0.15
+    },
+    {
+      "id": "wh_b3_b4",
+      "x1": 5.75,
+      "x2": 9.2,
+      "y": 22.7,
+      "t": 0.15
+    },
+    {
+      "id": "wh_b4_s4",
+      "x1": 5.75,
+      "x2": 9.2,
+      "y": 24.2,
+      "t": 0.15
+    },
+    {
+      "id": "wh_casa_norte",
+      "x1": 1.2,
+      "x2": 9.2,
+      "y": 28.05,
+      "t": 0.15
+    }
+  ],
+  "walls_v": [
+    {
+      "id": "wv_lot_west",
+      "y1": 0.15,
+      "y2": 29.85,
+      "x": 0.0,
+      "t": 0.15,
+      "is_perimeter": true,
+      "height": 1.0
+    },
+    {
+      "id": "wv_lot_east",
+      "y1": 0.15,
+      "y2": 29.85,
+      "x": 9.85,
+      "t": 0.15,
+      "is_perimeter": true,
+      "height": 1.0
+    },
+    {
+      "id": "wv_bext_oeste",
+      "y1": 9.1,
+      "y2": 11.3,
+      "x": 7.45,
+      "t": 0.15
+    },
+    {
+      "id": "wv_bext_leste",
+      "y1": 9.1,
+      "y2": 11.3,
+      "x": 9.05,
+      "t": 0.15
+    },
+    {
+      "id": "wv_casa_oeste",
+      "y1": 11.45,
+      "y2": 28.05,
+      "x": 1.2,
+      "t": 0.15
+    },
+    {
+      "id": "wv_circ_oeste",
+      "y1": 17.5,
+      "y2": 28.05,
+      "x": 4.5,
+      "t": 0.15
+    },
+    {
+      "id": "wv_circ_leste",
+      "y1": 17.5,
+      "y2": 28.05,
+      "x": 5.75,
+      "t": 0.15
+    },
+    {
+      "id": "wv_casa_leste",
+      "y1": 11.45,
+      "y2": 28.05,
+      "x": 9.05,
+      "t": 0.15
+    }
+  ],
+  "openings": [
+    {
+      "id": "op_portao_carro",
+      "wall_type": "h",
+      "wall_id": "wh_lot_south",
+      "pos": 0.5,
+      "width": 4.8,
+      "height": 1.0,
+      "has_threshold": false
+    },
+    {
+      "id": "op_portao_pedestre",
+      "wall_type": "h",
+      "wall_id": "wh_lot_south",
+      "pos": 7.6,
+      "width": 1.0,
+      "height": 1.0,
+      "has_threshold": false
+    },
+    {
+      "id": "op_gourmet_piscina",
+      "wall_type": "h",
+      "wall_id": "wh_gourmet_sul",
+      "pos": 3.45,
+      "width": 3.5,
+      "height": 2.4
+    },
+    {
+      "id": "op_gourmet_circ",
+      "wall_type": "h",
+      "wall_id": "wh_gourmet_suites",
+      "pos": 4.75,
+      "width": 0.9,
+      "height": 2.2
+    }
+  ],
+  "doors": [
+    {
+      "id": "d_banho_piscina",
+      "wall_type": "h",
+      "wall_id": "wh_bext_sul",
+      "pos": 7.7,
+      "width": 0.7,
+      "height": 2.1,
+      "hinge": "left",
+      "swing": "+y",
+      "room": "banho_piscina",
+      "has_threshold": true
+    },
+    {
+      "id": "d_suite_01",
+      "wall_type": "v",
+      "wall_id": "wv_circ_oeste",
+      "pos": 20.1,
+      "width": 0.8,
+      "height": 2.1,
+      "hinge": "top",
+      "swing": "-x",
+      "room": "suite_01",
+      "has_threshold": true
+    },
+    {
+      "id": "d_banho_01",
+      "wall_type": "h",
+      "wall_id": "wh_s1_b1",
+      "pos": 3.55,
+      "width": 0.7,
+      "height": 2.1,
+      "hinge": "right",
+      "swing": "+y",
+      "room": "banho_suite_01",
+      "has_threshold": true
+    },
+    {
+      "id": "d_suite_02",
+      "wall_type": "v",
+      "wall_id": "wv_circ_oeste",
+      "pos": 24.5,
+      "width": 0.8,
+      "height": 2.1,
+      "hinge": "bottom",
+      "swing": "-x",
+      "room": "suite_02",
+      "has_threshold": true
+    },
+    {
+      "id": "d_banho_02",
+      "wall_type": "h",
+      "wall_id": "wh_b2_s2",
+      "pos": 3.55,
+      "width": 0.7,
+      "height": 2.1,
+      "hinge": "right",
+      "swing": "-y",
+      "room": "banho_suite_02",
+      "has_threshold": true
+    },
+    {
+      "id": "d_suite_03",
+      "wall_type": "v",
+      "wall_id": "wv_circ_leste",
+      "pos": 20.1,
+      "width": 0.8,
+      "height": 2.1,
+      "hinge": "top",
+      "swing": "+x",
+      "room": "suite_03",
+      "has_threshold": true
+    },
+    {
+      "id": "d_banho_03",
+      "wall_type": "h",
+      "wall_id": "wh_s3_b3",
+      "pos": 6.05,
+      "width": 0.7,
+      "height": 2.1,
+      "hinge": "left",
+      "swing": "+y",
+      "room": "banho_suite_03",
+      "has_threshold": true
+    },
+    {
+      "id": "d_suite_04",
+      "wall_type": "v",
+      "wall_id": "wv_circ_leste",
+      "pos": 24.5,
+      "width": 0.8,
+      "height": 2.1,
+      "hinge": "bottom",
+      "swing": "+x",
+      "room": "suite_04",
+      "has_threshold": true
+    },
+    {
+      "id": "d_banho_04",
+      "wall_type": "h",
+      "wall_id": "wh_b4_s4",
+      "pos": 6.05,
+      "width": 0.7,
+      "height": 2.1,
+      "hinge": "left",
+      "swing": "-y",
+      "room": "banho_suite_04",
+      "has_threshold": true
+    }
+  ],
+  "windows": [
+    {
+      "id": "w_banho_piscina",
+      "wall_type": "v",
+      "wall_id": "wv_bext_leste",
+      "pos": 9.7,
+      "width": 0.8,
+      "sill": 1.5,
+      "height": 0.6,
+      "sliding": false
+    },
+    {
+      "id": "w_blindex_gourmet_sul_esq",
+      "wall_type": "h",
+      "wall_id": "wh_gourmet_sul",
+      "pos": 1.5,
+      "width": 1.75,
+      "sill": 0.05,
+      "height": 2.35,
+      "sliding": true
+    },
+    {
+      "id": "w_blindex_gourmet_oeste",
+      "wall_type": "v",
+      "wall_id": "wv_casa_oeste",
+      "pos": 11.8,
+      "width": 5.0,
+      "sill": 0.05,
+      "height": 2.35,
+      "sliding": true
+    },
+    {
+      "id": "w_blindex_gourmet_leste",
+      "wall_type": "v",
+      "wall_id": "wv_casa_leste",
+      "pos": 12.1,
+      "width": 2.4,
+      "sill": 0.9,
+      "height": 1.3,
+      "sliding": true
+    },
+    {
+      "id": "w_suite_01_oeste",
+      "wall_type": "v",
+      "wall_id": "wv_casa_oeste",
+      "pos": 18.6,
+      "width": 1.6,
+      "sill": 0.9,
+      "height": 1.2,
+      "sliding": true
+    },
+    {
+      "id": "w_suite_03_leste",
+      "wall_type": "v",
+      "wall_id": "wv_casa_leste",
+      "pos": 18.6,
+      "width": 1.6,
+      "sill": 0.9,
+      "height": 1.2,
+      "sliding": true
+    },
+    {
+      "id": "w_banho_01",
+      "wall_type": "v",
+      "wall_id": "wv_casa_oeste",
+      "pos": 21.6,
+      "width": 0.8,
+      "sill": 1.5,
+      "height": 0.6,
+      "sliding": false
+    },
+    {
+      "id": "w_banho_02",
+      "wall_type": "v",
+      "wall_id": "wv_casa_oeste",
+      "pos": 23.1,
+      "width": 0.8,
+      "sill": 1.5,
+      "height": 0.6,
+      "sliding": false
+    },
+    {
+      "id": "w_banho_03",
+      "wall_type": "v",
+      "wall_id": "wv_casa_leste",
+      "pos": 21.6,
+      "width": 0.8,
+      "sill": 1.5,
+      "height": 0.6,
+      "sliding": false
+    },
+    {
+      "id": "w_banho_04",
+      "wall_type": "v",
+      "wall_id": "wv_casa_leste",
+      "pos": 23.1,
+      "width": 0.8,
+      "sill": 1.5,
+      "height": 0.6,
+      "sliding": false
+    },
+    {
+      "id": "w_suite_02_norte",
+      "wall_type": "h",
+      "wall_id": "wh_casa_norte",
+      "pos": 2.1,
+      "width": 1.6,
+      "sill": 0.9,
+      "height": 1.2,
+      "sliding": true
+    },
+    {
+      "id": "w_circ_norte",
+      "wall_type": "h",
+      "wall_id": "wh_casa_norte",
+      "pos": 4.85,
+      "width": 0.7,
+      "sill": 1.1,
+      "height": 1.0,
+      "sliding": false
+    },
+    {
+      "id": "w_suite_04_norte",
+      "wall_type": "h",
+      "wall_id": "wh_casa_norte",
+      "pos": 6.7,
+      "width": 1.6,
+      "sill": 0.9,
+      "height": 1.2,
+      "sliding": true
+    }
+  ],
+  "rooms": [
+    {
+      "id": "garagem",
+      "name": "GARAGEM 2 CARROS",
+      "x1": 0.4,
+      "y1": 0.3,
+      "x2": 5.4,
+      "y2": 5.05,
+      "floor_type": "pedra",
+      "label_pos": [
+        2.9,
+        2.65
+      ],
+      "is_indoor": false
+    },
+    {
+      "id": "area_piscina",
+      "name": "AREA PISCINA & DUCHA",
+      "x1": 1.1,
+      "y1": 5.3,
+      "x2": 7.3,
+      "y2": 11.15,
+      "floor_type": "deck",
+      "label_pos": [
+        4.2,
+        8.2
+      ],
+      "is_indoor": false
+    },
+    {
+      "id": "banho_piscina",
+      "name": "BANHO AREA LAZER",
+      "x1": 7.6,
+      "y1": 9.1,
+      "x2": 9.05,
+      "y2": 11.3,
+      "floor_type": "porcelanato_claro",
+      "label_pos": [
+        8.32,
+        10.2
+      ],
+      "is_indoor": true
+    },
+    {
+      "id": "area_gourmet_aberta",
+      "name": "AREA GOURMET ABERTA & LOUNGE (BLINDEX)",
+      "x1": 1.35,
+      "y1": 11.45,
+      "x2": 9.05,
+      "y2": 17.35,
+      "floor_type": "porcelanato_bege",
+      "label_pos": [
+        5.2,
+        14.4
+      ],
+      "is_indoor": true
+    },
+    {
+      "id": "suite_01",
+      "name": "SUITE 01",
+      "x1": 1.35,
+      "y1": 17.5,
+      "x2": 4.5,
+      "y2": 21.2,
+      "floor_type": "madeira_clara",
+      "label_pos": [
+        2.92,
+        19.35
+      ],
+      "is_indoor": true
+    },
+    {
+      "id": "banho_suite_01",
+      "name": "BANHO 01",
+      "x1": 1.35,
+      "y1": 21.35,
+      "x2": 4.5,
+      "y2": 22.7,
+      "floor_type": "porcelanato_claro",
+      "label_pos": [
+        2.92,
+        22.02
+      ],
+      "is_indoor": true
+    },
+    {
+      "id": "banho_suite_02",
+      "name": "BANHO 02",
+      "x1": 1.35,
+      "y1": 22.85,
+      "x2": 4.5,
+      "y2": 24.2,
+      "floor_type": "porcelanato_claro",
+      "label_pos": [
+        2.92,
+        23.52
+      ],
+      "is_indoor": true
+    },
+    {
+      "id": "suite_02",
+      "name": "SUITE 02",
+      "x1": 1.35,
+      "y1": 24.35,
+      "x2": 4.5,
+      "y2": 28.05,
+      "floor_type": "madeira_clara",
+      "label_pos": [
+        2.92,
+        26.2
+      ],
+      "is_indoor": true
+    },
+    {
+      "id": "corredor_central",
+      "name": "CIRCULACAO",
+      "x1": 4.65,
+      "y1": 17.5,
+      "x2": 5.75,
+      "y2": 28.05,
+      "floor_type": "porcelanato_bege",
+      "label_pos": [
+        5.2,
+        22.75
+      ],
+      "is_indoor": true
+    },
+    {
+      "id": "suite_03",
+      "name": "SUITE 03",
+      "x1": 5.9,
+      "y1": 17.5,
+      "x2": 9.05,
+      "y2": 21.2,
+      "floor_type": "madeira_clara",
+      "label_pos": [
+        7.48,
+        19.35
+      ],
+      "is_indoor": true
+    },
+    {
+      "id": "banho_suite_03",
+      "name": "BANHO 03",
+      "x1": 5.9,
+      "y1": 21.35,
+      "x2": 9.05,
+      "y2": 22.7,
+      "floor_type": "porcelanato_claro",
+      "label_pos": [
+        7.48,
+        22.02
+      ],
+      "is_indoor": true
+    },
+    {
+      "id": "banho_suite_04",
+      "name": "BANHO 04",
+      "x1": 5.9,
+      "y1": 22.85,
+      "x2": 9.05,
+      "y2": 24.2,
+      "floor_type": "porcelanato_claro",
+      "label_pos": [
+        7.48,
+        23.52
+      ],
+      "is_indoor": true
+    },
+    {
+      "id": "suite_04",
+      "name": "SUITE 04",
+      "x1": 5.9,
+      "y1": 24.35,
+      "x2": 9.05,
+      "y2": 28.05,
+      "floor_type": "madeira_clara",
+      "label_pos": [
+        7.48,
+        26.2
+      ],
+      "is_indoor": true
+    }
+  ],
+  "furniture": [
+    {
+      "id": "box_bext",
+      "type": "shower",
+      "name": "Box Chuveiro Banho Piscina",
+      "room": "banho_piscina",
+      "x1": 7.62,
+      "y1": 10.35,
+      "x2": 9.02,
+      "y2": 11.27,
+      "height": 2.1,
+      "facing": "-y",
+      "color": "#D5EEF5"
+    },
+    {
+      "id": "vaso_bext",
+      "type": "toilet",
+      "name": "Vaso Sanitario Piscina",
+      "room": "banho_piscina",
+      "x1": 8.5,
+      "y1": 9.75,
+      "x2": 9.02,
+      "y2": 10.25,
+      "height": 0.78,
+      "facing": "-x",
+      "color": "#F5F5F5",
+      "asset_id": "banheiro/vaso_sanitario"
+    },
+    {
+      "id": "pia_bext",
+      "type": "vanity",
+      "name": "Bancada Pia Piscina",
+      "room": "banho_piscina",
+      "x1": 8.52,
+      "y1": 9.15,
+      "x2": 9.02,
+      "y2": 9.68,
+      "height": 0.85,
+      "facing": "-x",
+      "color": "#9C6B3F"
+    },
+    {
+      "id": "tapete_lounge",
+      "type": "rug",
+      "name": "Tapete Fibra Natural Lounge",
+      "room": "area_gourmet_aberta",
+      "is_flat": true,
+      "x1": 1.6,
+      "y1": 12.4,
+      "x2": 4.4,
+      "y2": 15.8,
+      "height": 0.02,
+      "facing": "+x",
+      "color": "#D9CBB5"
+    },
+    {
+      "id": "sofa_gourmet_1",
+      "type": "sofa",
+      "name": "Sofa Amplo Lounge Praia",
+      "room": "area_gourmet_aberta",
+      "x1": 1.65,
+      "y1": 12.7,
+      "x2": 2.55,
+      "y2": 15.5,
+      "height": 0.85,
+      "facing": "+x",
+      "color": "#A6764B",
+      "asset_id": "sala/sofa_3_lugares",
+      "color_overrides": {
+        "sofa": "#A6764B",
+        "fabric": "#A6764B",
+        "wood": "#7D5230"
+      }
+    },
+    {
+      "id": "mesa_centro_lounge",
+      "type": "coffee_table",
+      "name": "Mesa Centro Madeira",
+      "room": "area_gourmet_aberta",
+      "x1": 2.95,
+      "y1": 13.45,
+      "x2": 3.75,
+      "y2": 14.75,
+      "height": 0.42,
+      "facing": "+x",
+      "color": "#9C6B3F",
+      "asset_id": "sala/mesa_centro",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "top": "#9C6B3F",
+        "metal": "#1C1D20"
+      }
+    },
+    {
+      "id": "tv_lounge_gourmet",
+      "type": "tv_panel",
+      "name": "Painel TV Area Gourmet",
+      "room": "area_gourmet_aberta",
+      "x1": 1.9,
+      "y1": 17.02,
+      "x2": 3.9,
+      "y2": 17.32,
+      "height": 1.75,
+      "facing": "-y",
+      "color": "#9C6B3F",
+      "asset_id": "sala/painel_ripado_tv",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "mdf": "#9C6B3F",
+        "cabinet": "#7D5230"
+      }
+    },
+    {
+      "id": "mesa_jantar_gourmet",
+      "type": "dining_table",
+      "name": "Mesa Gourmet 8 Lugares",
+      "room": "area_gourmet_aberta",
+      "x1": 5.2,
+      "y1": 12.9,
+      "x2": 7.2,
+      "y2": 15.5,
+      "height": 0.76,
+      "facing": "+y",
+      "color": "#1C1D20",
+      "asset_id": "area_gourmet/conjunto_mesa_rustica_6_cadeiras",
+      "color_overrides": {
+        "inox": "#1C1D20",
+        "steel": "#1C1D20",
+        "metal": "#1C1D20",
+        "body": "#1C1D20",
+        "door": "#1C1D20",
+        "cabinet": "#1C1D20",
+        "wood": "#1C1D20",
+        "top": "#1C1D20",
+        "seat": "#1C1D20",
+        "fabric": "#1C1D20",
+        "ceramic": "#1C1D20",
+        "plastic": "#1C1D20"
+      }
+    },
+    {
+      "id": "bancada_gourmet",
+      "type": "kitchen_counter",
+      "name": "Bancada Gourmet Preta com Pia e Churrasqueira",
+      "room": "area_gourmet_aberta",
+      "x1": 8.35,
+      "y1": 11.65,
+      "x2": 9.02,
+      "y2": 15.05,
+      "height": 0.92,
+      "facing": "-x",
+      "color": "#1C1D20"
+    },
+    {
+      "id": "fogao_gourmet",
+      "type": "stove",
+      "name": "Cooktop / Churrasqueira Gourmet",
+      "room": "area_gourmet_aberta",
+      "x1": 8.35,
+      "y1": 15.15,
+      "x2": 9.02,
+      "y2": 15.95,
+      "height": 0.92,
+      "facing": "-x",
+      "color": "#1C1D20",
+      "asset_id": "cozinha/fogao_5_bocas",
+      "color_overrides": {
+        "inox": "#1C1D20",
+        "steel": "#1C1D20",
+        "metal": "#1C1D20",
+        "body": "#1C1D20",
+        "door": "#1C1D20",
+        "cabinet": "#1C1D20",
+        "wood": "#1C1D20",
+        "top": "#1C1D20",
+        "seat": "#1C1D20",
+        "fabric": "#1C1D20",
+        "ceramic": "#1C1D20",
+        "plastic": "#1C1D20"
+      }
+    },
+    {
+      "id": "geladeira_gourmet",
+      "type": "fridge",
+      "name": "Geladeira Duplex Gourmet",
+      "room": "area_gourmet_aberta",
+      "x1": 8.25,
+      "y1": 16.15,
+      "x2": 9.02,
+      "y2": 17.05,
+      "height": 1.85,
+      "facing": "-x",
+      "color": "#1C1D20",
+      "asset_id": "cozinha/geladeira_duplex",
+      "color_overrides": {
+        "inox": "#1C1D20",
+        "steel": "#1C1D20",
+        "metal": "#1C1D20",
+        "body": "#1C1D20",
+        "door": "#1C1D20",
+        "cabinet": "#1C1D20",
+        "wood": "#1C1D20",
+        "top": "#1C1D20",
+        "seat": "#1C1D20",
+        "fabric": "#1C1D20",
+        "ceramic": "#1C1D20",
+        "plastic": "#1C1D20"
+      }
+    },
+    {
+      "id": "cama_s1",
+      "type": "bed_double",
+      "name": "Cama Casal Suite 01",
+      "room": "suite_01",
+      "x1": 1.4,
+      "y1": 18.8,
+      "x2": 3.35,
+      "y2": 20.4,
+      "height": 0.55,
+      "facing": "+x",
+      "color": "#A6764B",
+      "asset_id": "quarto_casal/cama_casal_queen",
+      "color_overrides": {
+        "wood": "#7D5230",
+        "bed": "#A6764B",
+        "duvet": "#A6764B"
+      }
+    },
+    {
+      "id": "criado_s1",
+      "type": "nightstand",
+      "name": "Criado-Mudo S1",
+      "room": "suite_01",
+      "x1": 1.4,
+      "y1": 20.5,
+      "x2": 1.85,
+      "y2": 21.0,
+      "height": 0.55,
+      "facing": "+x",
+      "color": "#9C6B3F",
+      "asset_id": "quarto_casal/mesa_cabeceira_casal",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "mdf": "#9C6B3F"
+      }
+    },
+    {
+      "id": "armario_s1",
+      "type": "wardrobe",
+      "name": "Armario Suite 01",
+      "room": "suite_01",
+      "x1": 1.45,
+      "y1": 17.55,
+      "x2": 3.45,
+      "y2": 18.15,
+      "height": 2.35,
+      "facing": "+y",
+      "has_maleiro": true,
+      "door_style": "sliding",
+      "color": "#9C6B3F",
+      "asset_id": "quarto_casal/guarda_roupa_casal",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "door": "#9C6B3F",
+        "mdf": "#7D5230"
+      }
+    },
+    {
+      "id": "tv_s1",
+      "type": "tv_panel",
+      "name": "Painel TV Suite 01",
+      "room": "suite_01",
+      "x1": 4.2,
+      "y1": 18.8,
+      "x2": 4.48,
+      "y2": 20.0,
+      "height": 1.65,
+      "facing": "-x",
+      "color": "#9C6B3F",
+      "asset_id": "sala/painel_ripado_tv",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "mdf": "#9C6B3F",
+        "cabinet": "#7D5230"
+      }
+    },
+    {
+      "id": "box_b1",
+      "type": "shower",
+      "name": "Box Chuveiro B1",
+      "room": "banho_suite_01",
+      "x1": 1.38,
+      "y1": 21.4,
+      "x2": 2.25,
+      "y2": 22.65,
+      "height": 2.1,
+      "facing": "+x",
+      "color": "#D5EEF5"
+    },
+    {
+      "id": "vaso_b1",
+      "type": "toilet",
+      "name": "Vaso Sanitario B1",
+      "room": "banho_suite_01",
+      "x1": 2.45,
+      "y1": 22.0,
+      "x2": 2.9,
+      "y2": 22.65,
+      "height": 0.78,
+      "facing": "-y",
+      "color": "#F5F5F5",
+      "asset_id": "banheiro/vaso_sanitario"
+    },
+    {
+      "id": "pia_b1",
+      "type": "vanity",
+      "name": "Bancada Pia B1",
+      "room": "banho_suite_01",
+      "x1": 3.05,
+      "y1": 22.15,
+      "x2": 4.4,
+      "y2": 22.67,
+      "height": 0.85,
+      "facing": "-y",
+      "color": "#9C6B3F"
+    },
+    {
+      "id": "box_b2",
+      "type": "shower",
+      "name": "Box Chuveiro B2",
+      "room": "banho_suite_02",
+      "x1": 1.38,
+      "y1": 22.9,
+      "x2": 2.25,
+      "y2": 24.15,
+      "height": 2.1,
+      "facing": "+x",
+      "color": "#D5EEF5"
+    },
+    {
+      "id": "vaso_b2",
+      "type": "toilet",
+      "name": "Vaso Sanitario B2",
+      "room": "banho_suite_02",
+      "x1": 2.45,
+      "y1": 22.9,
+      "x2": 2.9,
+      "y2": 23.55,
+      "height": 0.78,
+      "facing": "+y",
+      "color": "#F5F5F5",
+      "asset_id": "banheiro/vaso_sanitario"
+    },
+    {
+      "id": "pia_b2",
+      "type": "vanity",
+      "name": "Bancada Pia B2",
+      "room": "banho_suite_02",
+      "x1": 3.05,
+      "y1": 22.88,
+      "x2": 4.4,
+      "y2": 23.4,
+      "height": 0.85,
+      "facing": "+y",
+      "color": "#9C6B3F"
+    },
+    {
+      "id": "cama_s2",
+      "type": "bed_double",
+      "name": "Cama Casal Suite 02",
+      "room": "suite_02",
+      "x1": 1.4,
+      "y1": 25.55,
+      "x2": 3.35,
+      "y2": 27.15,
+      "height": 0.55,
+      "facing": "+x",
+      "color": "#A6764B",
+      "asset_id": "quarto_casal/cama_casal_queen",
+      "color_overrides": {
+        "wood": "#7D5230",
+        "bed": "#A6764B",
+        "duvet": "#A6764B"
+      }
+    },
+    {
+      "id": "criado_s2",
+      "type": "nightstand",
+      "name": "Criado-Mudo S2",
+      "room": "suite_02",
+      "x1": 1.4,
+      "y1": 27.25,
+      "x2": 1.85,
+      "y2": 27.75,
+      "height": 0.55,
+      "facing": "+x",
+      "color": "#9C6B3F",
+      "asset_id": "quarto_casal/mesa_cabeceira_casal",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "mdf": "#9C6B3F"
+      }
+    },
+    {
+      "id": "armario_s2",
+      "type": "wardrobe",
+      "name": "Armario Suite 02",
+      "room": "suite_02",
+      "x1": 1.4,
+      "y1": 24.4,
+      "x2": 3.35,
+      "y2": 25.0,
+      "height": 2.35,
+      "facing": "+y",
+      "has_maleiro": true,
+      "door_style": "sliding",
+      "color": "#9C6B3F",
+      "asset_id": "quarto_casal/guarda_roupa_casal",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "door": "#9C6B3F",
+        "mdf": "#7D5230"
+      }
+    },
+    {
+      "id": "tv_s2",
+      "type": "tv_panel",
+      "name": "Painel TV Suite 02",
+      "room": "suite_02",
+      "x1": 4.2,
+      "y1": 25.75,
+      "x2": 4.48,
+      "y2": 26.95,
+      "height": 1.65,
+      "facing": "-x",
+      "color": "#9C6B3F",
+      "asset_id": "sala/painel_ripado_tv",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "mdf": "#9C6B3F",
+        "cabinet": "#7D5230"
+      }
+    },
+    {
+      "id": "cama_s3",
+      "type": "bed_double",
+      "name": "Cama Casal Suite 03",
+      "room": "suite_03",
+      "x1": 7.05,
+      "y1": 18.8,
+      "x2": 9.0,
+      "y2": 20.4,
+      "height": 0.55,
+      "facing": "-x",
+      "color": "#A6764B",
+      "asset_id": "quarto_casal/cama_casal_queen",
+      "color_overrides": {
+        "wood": "#7D5230",
+        "bed": "#A6764B",
+        "duvet": "#A6764B"
+      }
+    },
+    {
+      "id": "criado_s3",
+      "type": "nightstand",
+      "name": "Criado-Mudo S3",
+      "room": "suite_03",
+      "x1": 8.55,
+      "y1": 20.5,
+      "x2": 9.0,
+      "y2": 21.0,
+      "height": 0.55,
+      "facing": "-x",
+      "color": "#9C6B3F",
+      "asset_id": "quarto_casal/mesa_cabeceira_casal",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "mdf": "#9C6B3F"
+      }
+    },
+    {
+      "id": "armario_s3",
+      "type": "wardrobe",
+      "name": "Armario Suite 03",
+      "room": "suite_03",
+      "x1": 6.95,
+      "y1": 17.55,
+      "x2": 8.95,
+      "y2": 18.15,
+      "height": 2.35,
+      "facing": "+y",
+      "has_maleiro": true,
+      "door_style": "sliding",
+      "color": "#9C6B3F",
+      "asset_id": "quarto_casal/guarda_roupa_casal",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "door": "#9C6B3F",
+        "mdf": "#7D5230"
+      }
+    },
+    {
+      "id": "tv_s3",
+      "type": "tv_panel",
+      "name": "Painel TV Suite 03",
+      "room": "suite_03",
+      "x1": 5.92,
+      "y1": 18.8,
+      "x2": 6.2,
+      "y2": 20.0,
+      "height": 1.65,
+      "facing": "+x",
+      "color": "#9C6B3F",
+      "asset_id": "sala/painel_ripado_tv",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "mdf": "#9C6B3F",
+        "cabinet": "#7D5230"
+      }
+    },
+    {
+      "id": "box_b3",
+      "type": "shower",
+      "name": "Box Chuveiro B3",
+      "room": "banho_suite_03",
+      "x1": 8.15,
+      "y1": 21.4,
+      "x2": 9.02,
+      "y2": 22.65,
+      "height": 2.1,
+      "facing": "-x",
+      "color": "#D5EEF5"
+    },
+    {
+      "id": "vaso_b3",
+      "type": "toilet",
+      "name": "Vaso Sanitario B3",
+      "room": "banho_suite_03",
+      "x1": 7.5,
+      "y1": 22.0,
+      "x2": 7.95,
+      "y2": 22.65,
+      "height": 0.78,
+      "facing": "-y",
+      "color": "#F5F5F5",
+      "asset_id": "banheiro/vaso_sanitario"
+    },
+    {
+      "id": "pia_b3",
+      "type": "vanity",
+      "name": "Bancada Pia B3",
+      "room": "banho_suite_03",
+      "x1": 6.0,
+      "y1": 22.15,
+      "x2": 7.35,
+      "y2": 22.67,
+      "height": 0.85,
+      "facing": "-y",
+      "color": "#9C6B3F"
+    },
+    {
+      "id": "box_b4",
+      "type": "shower",
+      "name": "Box Chuveiro B4",
+      "room": "banho_suite_04",
+      "x1": 8.15,
+      "y1": 22.9,
+      "x2": 9.02,
+      "y2": 24.15,
+      "height": 2.1,
+      "facing": "-x",
+      "color": "#D5EEF5"
+    },
+    {
+      "id": "vaso_b4",
+      "type": "toilet",
+      "name": "Vaso Sanitario B4",
+      "room": "banho_suite_04",
+      "x1": 7.5,
+      "y1": 22.9,
+      "x2": 7.95,
+      "y2": 23.55,
+      "height": 0.78,
+      "facing": "+y",
+      "color": "#F5F5F5",
+      "asset_id": "banheiro/vaso_sanitario"
+    },
+    {
+      "id": "pia_b4",
+      "type": "vanity",
+      "name": "Bancada Pia B4",
+      "room": "banho_suite_04",
+      "x1": 6.0,
+      "y1": 22.88,
+      "x2": 7.35,
+      "y2": 23.4,
+      "height": 0.85,
+      "facing": "+y",
+      "color": "#9C6B3F"
+    },
+    {
+      "id": "cama_s4",
+      "type": "bed_double",
+      "name": "Cama Casal Suite 04",
+      "room": "suite_04",
+      "x1": 7.05,
+      "y1": 25.55,
+      "x2": 9.0,
+      "y2": 27.15,
+      "height": 0.55,
+      "facing": "-x",
+      "color": "#A6764B",
+      "asset_id": "quarto_casal/cama_casal_queen",
+      "color_overrides": {
+        "wood": "#7D5230",
+        "bed": "#A6764B",
+        "duvet": "#A6764B"
+      }
+    },
+    {
+      "id": "criado_s4",
+      "type": "nightstand",
+      "name": "Criado-Mudo S4",
+      "room": "suite_04",
+      "x1": 8.55,
+      "y1": 27.25,
+      "x2": 9.0,
+      "y2": 27.75,
+      "height": 0.55,
+      "facing": "-x",
+      "color": "#9C6B3F",
+      "asset_id": "quarto_casal/mesa_cabeceira_casal",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "mdf": "#9C6B3F"
+      }
+    },
+    {
+      "id": "armario_s4",
+      "type": "wardrobe",
+      "name": "Armario Suite 04",
+      "room": "suite_04",
+      "x1": 7.05,
+      "y1": 24.4,
+      "x2": 9.0,
+      "y2": 25.0,
+      "height": 2.35,
+      "facing": "+y",
+      "has_maleiro": true,
+      "door_style": "sliding",
+      "color": "#9C6B3F",
+      "asset_id": "quarto_casal/guarda_roupa_casal",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "door": "#9C6B3F",
+        "mdf": "#7D5230"
+      }
+    },
+    {
+      "id": "tv_s4",
+      "type": "tv_panel",
+      "name": "Painel TV Suite 04",
+      "room": "suite_04",
+      "x1": 5.92,
+      "y1": 25.75,
+      "x2": 6.2,
+      "y2": 26.95,
+      "height": 1.65,
+      "facing": "+x",
+      "color": "#9C6B3F",
+      "asset_id": "sala/painel_ripado_tv",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "mdf": "#9C6B3F",
+        "cabinet": "#7D5230"
+      }
+    },
+    {
+      "id": "cafeteira_gourmet",
+      "type": "kitchen_appliance",
+      "asset_id": "cozinha/cafeteira_eletrica",
+      "name": "Cafeteira Eletrica Preta",
+      "room": "area_gourmet_aberta",
+      "x1": 8.55,
+      "y1": 11.8,
+      "x2": 8.88,
+      "y2": 12.15,
+      "z_base": 0.98,
+      "height": 0.34,
+      "facing": "-x",
+      "color": "#1C1D20",
+      "color_overrides": {
+        "inox": "#1C1D20",
+        "steel": "#1C1D20",
+        "metal": "#1C1D20",
+        "body": "#1C1D20",
+        "plastic": "#1C1D20",
+        "ceramic": "#1C1D20",
+        "door": "#1C1D20",
+        "cabinet": "#1C1D20"
+      },
+      "is_tabletop": true,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "airfryer_gourmet",
+      "type": "kitchen_appliance",
+      "asset_id": "cozinha/airfryer",
+      "name": "Airfryer Preta Bancada",
+      "room": "area_gourmet_aberta",
+      "x1": 8.52,
+      "y1": 12.35,
+      "x2": 8.88,
+      "y2": 12.7,
+      "z_base": 0.98,
+      "height": 0.34,
+      "facing": "-x",
+      "color": "#1C1D20",
+      "color_overrides": {
+        "inox": "#1C1D20",
+        "steel": "#1C1D20",
+        "metal": "#1C1D20",
+        "body": "#1C1D20",
+        "plastic": "#1C1D20",
+        "ceramic": "#1C1D20",
+        "door": "#1C1D20",
+        "cabinet": "#1C1D20"
+      },
+      "is_tabletop": true,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "microondas_gourmet",
+      "type": "microwave",
+      "asset_id": "cozinha/microondas",
+      "name": "Microondas Preto Bancada",
+      "room": "area_gourmet_aberta",
+      "x1": 8.48,
+      "y1": 13.75,
+      "x2": 8.96,
+      "y2": 14.3,
+      "z_base": 0.98,
+      "height": 0.32,
+      "facing": "-x",
+      "color": "#1C1D20",
+      "color_overrides": {
+        "inox": "#1C1D20",
+        "steel": "#1C1D20",
+        "metal": "#1C1D20",
+        "body": "#1C1D20",
+        "plastic": "#1C1D20",
+        "ceramic": "#1C1D20",
+        "door": "#1C1D20",
+        "cabinet": "#1C1D20"
+      },
+      "is_tabletop": true,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "chopeira_gourmet",
+      "type": "kitchen_appliance",
+      "asset_id": "area_gourmet/chopeira_bancada",
+      "name": "Chopeira Preta Bancada Gourmet",
+      "room": "area_gourmet_aberta",
+      "x1": 8.5,
+      "y1": 14.5,
+      "x2": 8.92,
+      "y2": 14.92,
+      "z_base": 0.98,
+      "height": 0.44,
+      "facing": "-x",
+      "color": "#1C1D20",
+      "color_overrides": {
+        "inox": "#1C1D20",
+        "steel": "#1C1D20",
+        "metal": "#1C1D20",
+        "body": "#1C1D20",
+        "plastic": "#1C1D20",
+        "ceramic": "#1C1D20",
+        "door": "#1C1D20",
+        "cabinet": "#1C1D20"
+      },
+      "is_tabletop": true,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "lixeira_gourmet",
+      "type": "kitchen_appliance",
+      "asset_id": "cozinha/lixeira_pedal",
+      "name": "Lixeira Pedal Preta Gourmet",
+      "room": "area_gourmet_aberta",
+      "x1": 7.72,
+      "y1": 16.65,
+      "x2": 8.08,
+      "y2": 17.02,
+      "z_base": 0.06,
+      "height": 0.46,
+      "facing": "-y",
+      "color": "#1C1D20",
+      "color_overrides": {
+        "inox": "#1C1D20",
+        "steel": "#1C1D20",
+        "metal": "#1C1D20",
+        "body": "#1C1D20",
+        "plastic": "#1C1D20",
+        "ceramic": "#1C1D20",
+        "door": "#1C1D20",
+        "cabinet": "#1C1D20"
+      },
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "vaso_flores_sala",
+      "type": "plant_pot",
+      "asset_id": "plantas_jardim/lirio_da_paz",
+      "name": "Vaso Lirio da Paz Sala Lounge",
+      "room": "area_gourmet_aberta",
+      "x1": 1.42,
+      "y1": 16.82,
+      "x2": 1.84,
+      "y2": 17.24,
+      "z_base": 0.06,
+      "height": 1.05,
+      "facing": "-y",
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "vaso_orquidea_centro",
+      "type": "plant_pot",
+      "asset_id": "plantas_jardim/orquidea",
+      "name": "Vaso Orquidea Mesa Centro",
+      "room": "area_gourmet_aberta",
+      "x1": 3.18,
+      "y1": 13.92,
+      "x2": 3.52,
+      "y2": 14.28,
+      "z_base": 0.48,
+      "height": 0.42,
+      "facing": "-y",
+      "is_tabletop": true,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "vaso_anturio_mesa_gourmet",
+      "type": "plant_pot",
+      "asset_id": "plantas_jardim/anturio",
+      "name": "Vaso Anturio Mesa Gourmet",
+      "room": "area_gourmet_aberta",
+      "x1": 6.02,
+      "y1": 14.02,
+      "x2": 6.38,
+      "y2": 14.38,
+      "z_base": 0.82,
+      "height": 0.38,
+      "facing": "-y",
+      "is_tabletop": true,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "vaso_flores_gourmet_canto",
+      "type": "plant_pot",
+      "asset_id": "plantas_jardim/bromelia",
+      "name": "Vaso Bromelia Area Gourmet",
+      "room": "area_gourmet_aberta",
+      "x1": 7.45,
+      "y1": 11.55,
+      "x2": 7.9,
+      "y2": 12.0,
+      "z_base": 0.06,
+      "height": 0.75,
+      "facing": "-y",
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "tv_tela_lounge",
+      "type": "tv",
+      "asset_id": "sala/tv_para_painel",
+      "name": "Smart TV Painel Lounge",
+      "room": "area_gourmet_aberta",
+      "x1": 2.25,
+      "y1": 16.9,
+      "x2": 3.55,
+      "y2": 17.0,
+      "z_base": 0.9,
+      "height": 0.76,
+      "facing": "-y",
+      "is_wall_mounted": true,
+      "fit_mode": "fit_bounds"
+    }
+  ],
+  "garden": [
+    {
+      "id": "carro_garagem_1",
+      "type": "car",
+      "name": "Camaro Garagem",
+      "x1": 0.65,
+      "y1": 0.65,
+      "x2": 2.5,
+      "y2": 4.55,
+      "asset_id": "garagem/camaro",
+      "facing": "-y"
+    },
+    {
+      "id": "carro_garagem_2",
+      "type": "car",
+      "name": "Jeep Garagem",
+      "x1": 3.05,
+      "y1": 0.65,
+      "x2": 4.9,
+      "y2": 4.55,
+      "asset_id": "garagem/jeep",
+      "facing": "-y"
+    },
+    {
+      "id": "pergolado_garagem",
+      "type": "pergola",
+      "name": "Pergolado Garagem 2 Carros",
+      "x1": 0.45,
+      "y1": 0.4,
+      "x2": 5.25,
+      "y2": 4.9,
+      "is_overhead": true
+    },
+    {
+      "id": "arvore_frente_dir",
+      "type": "tree",
+      "name": "Palmeira Jardim Frontal",
+      "x1": 8.75,
+      "y1": 1.8,
+      "x2": 9.65,
+      "y2": 2.7,
+      "cx": 9.05,
+      "cy": 2.25,
+      "r": 0.65,
+      "asset_id": "plantas_jardim/palmeira_imperial",
+      "height": 3.8,
+      "fit_mode": "fit_bounds"
+    },
+    {
+      "id": "arvore_frente_centro",
+      "type": "tree",
+      "name": "Coqueiro Jardim Frontal",
+      "x1": 5.9,
+      "y1": 2.0,
+      "x2": 6.8,
+      "y2": 2.9,
+      "cx": 6.35,
+      "cy": 2.45,
+      "r": 0.75,
+      "asset_id": "plantas_jardim/palmeira_imperial",
+      "height": 3.8,
+      "fit_mode": "fit_bounds"
+    },
+    {
+      "id": "deck_piscina",
+      "type": "deck",
+      "name": "Deck Madeira Cumaru Piscina",
+      "x1": 1.1,
+      "y1": 5.3,
+      "x2": 7.3,
+      "y2": 11.15,
+      "is_walkable_surface": true
+    },
+    {
+      "id": "piscina_praia",
+      "type": "pool",
+      "name": "Piscina de Lazer 3.6x4.9m",
+      "x1": 1.45,
+      "y1": 5.75,
+      "x2": 5.05,
+      "y2": 10.65
+    },
+    {
+      "id": "espreguicadeira_1",
+      "type": "lounger",
+      "name": "Espreguicadeira Sol 01",
+      "x1": 5.45,
+      "y1": 5.85,
+      "x2": 6.2,
+      "y2": 7.55,
+      "asset_id": "area_externa/espreguicadeira_piscina",
+      "facing": "-y",
+      "color": "#A6764B",
+      "color_overrides": {
+        "wood": "#7D5230",
+        "fabric": "#A6764B",
+        "cush": "#A6764B"
+      }
+    },
+    {
+      "id": "espreguicadeira_2",
+      "type": "lounger",
+      "name": "Espreguicadeira Sol 02",
+      "x1": 5.45,
+      "y1": 8.05,
+      "x2": 6.2,
+      "y2": 9.75,
+      "asset_id": "area_externa/espreguicadeira_piscina",
+      "facing": "-y",
+      "color": "#A6764B",
+      "color_overrides": {
+        "wood": "#7D5230",
+        "fabric": "#A6764B",
+        "cush": "#A6764B"
+      }
+    },
+    {
+      "id": "pergolado_lazer",
+      "type": "pergola",
+      "name": "Pergolado Relaxante Piscina",
+      "x1": 5.25,
+      "y1": 5.55,
+      "x2": 7.1,
+      "y2": 10.15,
+      "is_overhead": true
+    },
+    {
+      "id": "poltrona_ext_1",
+      "type": "outdoor_chair",
+      "name": "Poltrona Externa 01",
+      "x1": 7.65,
+      "y1": 6.2,
+      "x2": 8.4,
+      "y2": 6.95,
+      "asset_id": "area_externa/cadeira_varanda_bistro",
+      "facing": "-y",
+      "color": "#9C6B3F",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "seat": "#A6764B",
+        "metal": "#7D5230"
+      },
+      "height": 0.88,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "poltrona_ext_2",
+      "type": "outdoor_chair",
+      "name": "Poltrona Externa 02",
+      "x1": 8.65,
+      "y1": 6.2,
+      "x2": 9.4,
+      "y2": 6.95,
+      "asset_id": "area_externa/cadeira_varanda_bistro",
+      "facing": "-y",
+      "color": "#9C6B3F",
+      "color_overrides": {
+        "wood": "#9C6B3F",
+        "seat": "#A6764B",
+        "metal": "#7D5230"
+      },
+      "height": 0.88,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "arvore_fundo_esq",
+      "type": "tree",
+      "name": "Palmeira Fundo Oeste",
+      "x1": 0.35,
+      "y1": 28.65,
+      "x2": 1.25,
+      "y2": 29.55,
+      "cx": 0.95,
+      "cy": 29.1,
+      "r": 0.65,
+      "asset_id": "plantas_jardim/palmeira_areca",
+      "height": 3.0,
+      "fit_mode": "fit_bounds"
+    },
+    {
+      "id": "arvore_fundo_dir",
+      "type": "tree",
+      "name": "Palmeira Fundo Leste",
+      "x1": 8.4,
+      "y1": 28.6,
+      "x2": 9.3,
+      "y2": 29.5,
+      "cx": 8.85,
+      "cy": 29.05,
+      "r": 0.75,
+      "asset_id": "plantas_jardim/palmeira_areca",
+      "height": 3.0,
+      "fit_mode": "fit_bounds"
+    },
+    {
+      "id": "flor_frente_canteiro_1",
+      "type": "plant",
+      "asset_id": "plantas_jardim/canteiro_flores",
+      "name": "Canteiro de Flores Frontal",
+      "cx": 6.05,
+      "cy": 0.75,
+      "r": 0.48,
+      "height": 0.55,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "flor_frente_hibisco_1",
+      "type": "plant",
+      "asset_id": "plantas_jardim/hibisco",
+      "name": "Hibisco Jardim Frontal",
+      "cx": 7.0,
+      "cy": 0.75,
+      "r": 0.42,
+      "height": 0.95,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "flor_frente_lavanda_1",
+      "type": "plant",
+      "asset_id": "plantas_jardim/lavanda",
+      "name": "Lavanda Entrada Pedestre",
+      "cx": 9.2,
+      "cy": 0.85,
+      "r": 0.4,
+      "height": 0.65,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "flor_frente_hortensia_1",
+      "type": "plant",
+      "asset_id": "plantas_jardim/hortensia",
+      "name": "Hortensia Jardim Lateral",
+      "cx": 9.15,
+      "cy": 3.6,
+      "r": 0.45,
+      "height": 0.8,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "flor_frente_azaleia_1",
+      "type": "plant",
+      "asset_id": "plantas_jardim/azaleia",
+      "name": "Azaleia Proxima Garagem",
+      "cx": 6.35,
+      "cy": 4.1,
+      "r": 0.45,
+      "height": 0.75,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "flor_lazer_ixora_1",
+      "type": "plant",
+      "asset_id": "plantas_jardim/ixora",
+      "name": "Ixora Flor Area Lazer",
+      "cx": 9.25,
+      "cy": 5.3,
+      "r": 0.4,
+      "height": 0.75,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "flor_lazer_bromelia_1",
+      "type": "plant",
+      "asset_id": "plantas_jardim/bromelia",
+      "name": "Bromelia Lateral Piscina",
+      "cx": 8.6,
+      "cy": 8.05,
+      "r": 0.42,
+      "height": 0.68,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "flor_fundo_canteiro_1",
+      "type": "plant",
+      "asset_id": "plantas_jardim/canteiro_flores",
+      "name": "Canteiro de Flores Fundos",
+      "cx": 3.5,
+      "cy": 29.1,
+      "r": 0.5,
+      "height": 0.55,
+      "fit_mode": "uniform"
+    },
+    {
+      "id": "flor_fundo_primavera_1",
+      "type": "plant",
+      "asset_id": "plantas_jardim/primavera",
+      "name": "Primavera Florida Fundos",
+      "cx": 6.4,
+      "cy": 29.1,
+      "r": 0.48,
+      "height": 1.1,
+      "fit_mode": "uniform"
+    }
+  ],
+  "water_tank": {
+    "id": "caixa_dagua_principal",
+    "name": "Caixa d'Água 2500L + Barrilete Hidráulico",
+    "capacity_liters": 2500,
+    "estimated_residents": 8,
+    "autonomy_hours": 48,
+    "material": "polietileno_tripla_camada_antibacteriano",
+    "cx": 7.48,
+    "cy": 23.52,
+    "radius": 0.9,
+    "base_z": 3.18,
+    "height": 1.22,
+    "enclosure": {
+      "x1": 6.3,
+      "y1": 22.34,
+      "x2": 8.66,
+      "y2": 24.7,
+      "z1": 2.96,
+      "z2": 4.62,
+      "has_roof_lid": true
+    },
+    "access_hatch": {
+      "x1": 4.9,
+      "y1": 22.47,
+      "x2": 5.5,
+      "y2": 23.07,
+      "room": "corredor_central"
+    },
+    "wet_rooms_served": [
+      "banho_piscina",
+      "banho_suite_01",
+      "banho_suite_02",
+      "banho_suite_03",
+      "banho_suite_04"
+    ],
+    "pipes": {
+      "inlet_dn": "25mm (3/4\") - Alimentação com Boia de Vazão Total",
+      "outlet_dn": "50mm (1.1/2\") - Barrilete Geral e Colunas de Distribuição",
+      "overflow_dn": "32mm (1\") - Extravasor (Ladrão) com Tela Anti-Insetos",
+      "cleanout_dn": "32mm (1\") - Tubulação de Limpeza com Registro de Esfera"
+    }
+  },
+  "sustainability": {
+    "certification_target": "Selo Casa Sustentável Platina (Padrão Máximo Eco-Eficiência)",
+    "sustainability_score": 92,
+    "wall_system": "reboco_praia",
+    "permeability_rate_pct": 58.7,
+    "window_to_floor_ratio_pct": 24.0,
+    "solar_pv": {
+      "num_panels": 12,
+      "panel_power_wp": 550,
+      "total_kwp": 6.6,
+      "est_monthly_kwh": 747,
+      "tilt_deg": 18,
+      "orientation": "Norte",
+      "array_bounds": {
+        "x1": 2.88,
+        "y1": 12.4,
+        "x2": 7.52,
+        "y2": 18.85,
+        "z": 3.12
+      }
+    },
+    "solar_thermal_water": {
+      "boiler_liters": 400,
+      "collector_area_m2": 4.0
+    },
+    "rainwater_cistern": {
+      "capacity_liters": 5000,
+      "cx": 2.9,
+      "cy": 1.65,
+      "radius": 0.95,
+      "is_underground": true,
+      "uses": [
+        "Irrigação do jardim",
+        "Descarga sanitária (duplo fluxo 3/6L)",
+        "Lavagem externa"
+      ]
+    },
+    "ev_charger": {
+      "power_kw": 7.4,
+      "type": "Wallbox Tipo 2 Inteligente",
+      "room": "garagem"
+    },
+    "bioclimatic_features": [
+      "Ventilação cruzada natural e exaustão térmica",
+      "Iluminação 100% LED de alta eficiência (IRC >= 90) com circuitos setorizados",
+      "Metais hidrossanitários com arejadores econômicos e bacias dual-flush (redução de 45% no consumo de água)",
+      "Pisos externos drenantes e paisagismo nativo de baixa demanda hídrica"
+    ]
+  },
+  "site_coordinates": {
+    "points": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        10.0,
+        0.0
+      ],
+      [
+        10.0,
+        30.0
+      ],
+      [
+        0.0,
+        30.0
+      ]
+    ],
+    "latitude": -23.55,
+    "longitude": -46.63,
+    "north_angle_deg": -0.0
+  }
+}

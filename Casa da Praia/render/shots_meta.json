@@ -1,0 +1,605 @@
+{
+  "fps": 24,
+  "total_frames": 1800,
+  "shots": [
+    {
+      "id": 1,
+      "room_id": "garagem",
+      "roof_visible": true,
+      "title": "01  FACHADA FRONTAL & GARAGEM",
+      "subtitle": "Vista Externa Sul — Garagem Coberta e Acesso Social",
+      "cam_start": [
+        3.5,
+        -3.4,
+        2.15
+      ],
+      "cam_end": [
+        6.5,
+        -3.0,
+        2.15
+      ],
+      "targ_start": [
+        5.0,
+        5.2,
+        1.35
+      ],
+      "targ_end": [
+        5.5,
+        5.2,
+        1.35
+      ],
+      "lens": 22.0,
+      "frames": 90,
+      "shot_index": 1,
+      "folder": "01_garagem",
+      "frames_dir": "01_garagem/video_frames",
+      "frame_start": 1,
+      "frame_end": 90
+    },
+    {
+      "id": 2,
+      "room_id": "banho_piscina",
+      "motion": "slider",
+      "roof_visible": false,
+      "title": "02  BANHO AREA LAZER — VISAO GERAL",
+      "subtitle": "Visao Geral do Ambiente — BANHO AREA LAZER (1.45m x 2.20m)",
+      "cam_start": [
+        7.8999999999999995,
+        9.4,
+        1.55
+      ],
+      "cam_end": [
+        7.859999999999999,
+        9.490983731022897,
+        1.55
+      ],
+      "targ_start": [
+        9.726218773880374,
+        10.957217065770493,
+        1.24
+      ],
+      "targ_end": [
+        9.29429092325567,
+        11.415252305693906,
+        1.24
+      ],
+      "lens": 16.0,
+      "frames": 90,
+      "shot_index": 2,
+      "folder": "02_banho_piscina",
+      "frames_dir": "02_banho_piscina/video_frames",
+      "frame_start": 91,
+      "frame_end": 180
+    },
+    {
+      "id": 3,
+      "room_id": "area_gourmet_aberta",
+      "motion": "human_entry_pan",
+      "roof_visible": false,
+      "title": "03  AREA GOURMET ABERTA & LOUNGE (BLINDEX)",
+      "subtitle": "Entrando no ambiente — AREA GOURMET ABERTA & LOUNGE (BLINDEX) (7.70m x 5.90m)",
+      "cam_out": [
+        5.2,
+        11.095,
+        1.55
+      ],
+      "cam_in": [
+        5.2,
+        12.525,
+        1.55
+      ],
+      "targ_center": [
+        5.914181648627532,
+        14.816275752231421,
+        1.24
+      ],
+      "targ_left": [
+        4.717804172625047,
+        15.079894750094843,
+        1.24
+      ],
+      "targ_right": [
+        7.048463257000968,
+        14.353437471590805,
+        1.24
+      ],
+      "cam_start": [
+        5.2,
+        11.095,
+        1.55
+      ],
+      "cam_end": [
+        5.2,
+        12.525,
+        1.55
+      ],
+      "targ_start": [
+        5.914181648627532,
+        14.816275752231421,
+        1.24
+      ],
+      "targ_end": [
+        7.048463257000968,
+        14.353437471590805,
+        1.24
+      ],
+      "lens": 19.0,
+      "frames": 120,
+      "shot_index": 3,
+      "folder": "03_area_gourmet_aberta",
+      "frames_dir": "03_area_gourmet_aberta/video_frames",
+      "frame_start": 181,
+      "frame_end": 300
+    },
+    {
+      "id": 4,
+      "room_id": "suite_01",
+      "motion": "human_entry_pan",
+      "roof_visible": false,
+      "title": "04  SUITE 01",
+      "subtitle": "Entrando no ambiente — SUITE 01 (3.15m x 3.70m)",
+      "cam_out": [
+        4.855,
+        20.5,
+        1.55
+      ],
+      "cam_in": [
+        3.4410000000000003,
+        20.5,
+        1.55
+      ],
+      "targ_center": [
+        2.2152164269292296,
+        18.436639965495637,
+        1.24
+      ],
+      "targ_left": [
+        3.3271495093731533,
+        18.097696300260097,
+        1.24
+      ],
+      "targ_right": [
+        1.4549152208318508,
+        19.15260723990493,
+        1.24
+      ],
+      "cam_start": [
+        4.855,
+        20.5,
+        1.55
+      ],
+      "cam_end": [
+        3.4410000000000003,
+        20.5,
+        1.55
+      ],
+      "targ_start": [
+        2.2152164269292296,
+        18.436639965495637,
+        1.24
+      ],
+      "targ_end": [
+        1.4549152208318508,
+        19.15260723990493,
+        1.24
+      ],
+      "lens": 19.0,
+      "frames": 120,
+      "shot_index": 4,
+      "folder": "04_suite_01",
+      "frames_dir": "04_suite_01/video_frames",
+      "frame_start": 301,
+      "frame_end": 420
+    },
+    {
+      "id": 5,
+      "room_id": "banho_suite_01",
+      "motion": "slider",
+      "roof_visible": false,
+      "title": "05  BANHO 01 — VISAO GERAL",
+      "subtitle": "Visao Geral do Ambiente — BANHO 01 (3.15m x 1.35m)",
+      "cam_start": [
+        4.2,
+        21.647000000000002,
+        1.55
+      ],
+      "cam_end": [
+        4.150613177601202,
+        21.610000000000003,
+        1.55
+      ],
+      "targ_start": [
+        2.050224637039288,
+        22.713989169957756,
+        1.24
+      ],
+      "targ_end": [
+        1.8532357458968902,
+        22.304303201991537,
+        1.24
+      ],
+      "lens": 16.0,
+      "frames": 90,
+      "shot_index": 5,
+      "folder": "05_banho_suite_01",
+      "frames_dir": "05_banho_suite_01/video_frames",
+      "frame_start": 421,
+      "frame_end": 510
+    },
+    {
+      "id": 6,
+      "room_id": "banho_suite_02",
+      "motion": "slider",
+      "roof_visible": false,
+      "title": "06  BANHO 02 — VISAO GERAL",
+      "subtitle": "Visao Geral do Ambiente — BANHO 02 (3.15m x 1.35m)",
+      "cam_start": [
+        4.15,
+        23.903,
+        1.55
+      ],
+      "cam_end": [
+        4.2,
+        23.64222512017343,
+        1.55
+      ],
+      "targ_start": [
+        1.914786744343691,
+        23.029031063630793,
+        1.24
+      ],
+      "targ_end": [
+        1.9606946727874517,
+        22.778794954197338,
+        1.24
+      ],
+      "lens": 16.5,
+      "frames": 90,
+      "shot_index": 6,
+      "folder": "06_banho_suite_02",
+      "frames_dir": "06_banho_suite_02/video_frames",
+      "frame_start": 511,
+      "frame_end": 600
+    },
+    {
+      "id": 7,
+      "room_id": "suite_02",
+      "motion": "slider",
+      "roof_visible": false,
+      "title": "07  SUITE 02",
+      "subtitle": "Entrando no ambiente — SUITE 02 (3.15m x 3.70m)",
+      "cam_out": [
+        4.855,
+        24.9,
+        1.55
+      ],
+      "cam_in": [
+        3.4410000000000003,
+        24.9,
+        1.55
+      ],
+      "targ_center": [
+        2.3444758050599264,
+        27.03486174960137,
+        1.24
+      ],
+      "targ_left": [
+        1.517138889059041,
+        26.334837421385785,
+        1.24
+      ],
+      "targ_right": [
+        3.4751544907405223,
+        27.3047574660997,
+        1.24
+      ],
+      "cam_start": [
+        4.15,
+        24.700000000000003,
+        1.55
+      ],
+      "cam_end": [
+        3.933131004275741,
+        24.650000000000002,
+        1.55
+      ],
+      "targ_start": [
+        1.7000000000000002,
+        27.7,
+        1.24
+      ],
+      "targ_end": [
+        1.50636696810334,
+        27.541866357284395,
+        1.24
+      ],
+      "lens": 18.0,
+      "frames": 90,
+      "shot_index": 7,
+      "folder": "07_suite_02",
+      "frames_dir": "07_suite_02/video_frames",
+      "frame_start": 601,
+      "frame_end": 690
+    },
+    {
+      "id": 8,
+      "room_id": "suite_03",
+      "motion": "human_entry_pan",
+      "roof_visible": false,
+      "title": "08  SUITE 03",
+      "subtitle": "Entrando no ambiente — SUITE 03 (3.15m x 3.70m)",
+      "cam_out": [
+        5.545,
+        20.5,
+        1.55
+      ],
+      "cam_in": [
+        6.9590000000000005,
+        20.5,
+        1.55
+      ],
+      "targ_center": [
+        8.18478357307077,
+        18.436639965495637,
+        1.24
+      ],
+      "targ_left": [
+        8.945084779168148,
+        19.15260723990493,
+        1.24
+      ],
+      "targ_right": [
+        7.072850490626847,
+        18.097696300260097,
+        1.24
+      ],
+      "cam_start": [
+        5.545,
+        20.5,
+        1.55
+      ],
+      "cam_end": [
+        6.9590000000000005,
+        20.5,
+        1.55
+      ],
+      "targ_start": [
+        8.18478357307077,
+        18.436639965495637,
+        1.24
+      ],
+      "targ_end": [
+        7.072850490626847,
+        18.097696300260097,
+        1.24
+      ],
+      "lens": 19.0,
+      "frames": 120,
+      "shot_index": 8,
+      "folder": "08_suite_03",
+      "frames_dir": "08_suite_03/video_frames",
+      "frame_start": 691,
+      "frame_end": 810
+    },
+    {
+      "id": 9,
+      "room_id": "banho_suite_03",
+      "motion": "slider",
+      "roof_visible": false,
+      "title": "09  BANHO 03 — VISAO GERAL",
+      "subtitle": "Visao Geral do Ambiente — BANHO 03 (3.15m x 1.35m)",
+      "cam_start": [
+        6.2,
+        21.647000000000002,
+        1.55
+      ],
+      "cam_end": [
+        6.16,
+        21.77799977776069,
+        1.55
+      ],
+      "targ_start": [
+        8.519125649916957,
+        22.26478331144282,
+        1.24
+      ],
+      "targ_end": [
+        8.398023544802692,
+        22.64474692249714,
+        1.24
+      ],
+      "lens": 16.0,
+      "frames": 90,
+      "shot_index": 9,
+      "folder": "09_banho_suite_03",
+      "frames_dir": "09_banho_suite_03/video_frames",
+      "frame_start": 811,
+      "frame_end": 900
+    },
+    {
+      "id": 10,
+      "room_id": "banho_suite_04",
+      "motion": "slider",
+      "roof_visible": false,
+      "title": "10  BANHO 04 — VISAO GERAL",
+      "subtitle": "Visao Geral do Ambiente — BANHO 04 (3.15m x 1.35m)",
+      "cam_start": [
+        6.2,
+        23.903,
+        1.55
+      ],
+      "cam_end": [
+        6.249386822398798,
+        23.939999999999998,
+        1.55
+      ],
+      "targ_start": [
+        8.34977536296071,
+        22.836010830042238,
+        1.24
+      ],
+      "targ_end": [
+        8.546764254103108,
+        23.245696798008456,
+        1.24
+      ],
+      "lens": 16.0,
+      "frames": 90,
+      "shot_index": 10,
+      "folder": "10_banho_suite_04",
+      "frames_dir": "10_banho_suite_04/video_frames",
+      "frame_start": 901,
+      "frame_end": 990
+    },
+    {
+      "id": 11,
+      "room_id": "suite_04",
+      "motion": "slider",
+      "roof_visible": false,
+      "title": "11  SUITE 04",
+      "subtitle": "Entrando no ambiente — SUITE 04 (3.15m x 3.70m)",
+      "cam_out": [
+        5.545,
+        24.9,
+        1.55
+      ],
+      "cam_in": [
+        6.9590000000000005,
+        24.9,
+        1.55
+      ],
+      "targ_center": [
+        8.055524194940073,
+        27.03486174960137,
+        1.24
+      ],
+      "targ_left": [
+        6.924845509259478,
+        27.3047574660997,
+        1.24
+      ],
+      "targ_right": [
+        8.88286111094096,
+        26.334837421385785,
+        1.24
+      ],
+      "cam_start": [
+        6.25,
+        24.700000000000003,
+        1.55
+      ],
+      "cam_end": [
+        6.2,
+        24.87710967984148,
+        1.55
+      ],
+      "targ_start": [
+        8.700000000000001,
+        27.7,
+        1.24
+      ],
+      "targ_end": [
+        8.506366968103341,
+        27.858133642715604,
+        1.24
+      ],
+      "lens": 18.0,
+      "frames": 90,
+      "shot_index": 11,
+      "folder": "11_suite_04",
+      "frames_dir": "11_suite_04/video_frames",
+      "frame_start": 991,
+      "frame_end": 1080
+    },
+    {
+      "id": 12,
+      "room_id": null,
+      "motion": "orbit_360",
+      "roof_visible": false,
+      "title": "12  VISTA AEREA 360° — DISTRIBUICAO DOS COMODOS (SEM TELHADO)",
+      "subtitle": "Corte Aberto 360° — Distribuicao Interna dos Comodos, Mobilia e Terreno 10x30m",
+      "orbit_center": [
+        5.0,
+        15.0,
+        1.2
+      ],
+      "orbit_radius_x": 15.5,
+      "orbit_radius_y": 25.8,
+      "orbit_height": 18.6,
+      "angle_start_deg": -125.0,
+      "angle_end_deg": 235.0,
+      "cam_start": [
+        -3.890434763441215,
+        -6.134122742655986,
+        18.6
+      ],
+      "cam_end": [
+        -3.8904347634412186,
+        -6.134122742655983,
+        18.6
+      ],
+      "targ_start": [
+        5.0,
+        15.0,
+        1.2
+      ],
+      "targ_end": [
+        5.0,
+        15.0,
+        1.2
+      ],
+      "lens": 23.0,
+      "frames": 360,
+      "shot_index": 12,
+      "folder": "12_orbita_360_sem_telhado",
+      "frames_dir": "12_orbita_360_sem_telhado/video_frames",
+      "frame_start": 1081,
+      "frame_end": 1440
+    },
+    {
+      "id": 13,
+      "room_id": null,
+      "motion": "orbit_360",
+      "roof_visible": true,
+      "title": "13  VISTA AEREA 360° — CASA COMPLETA (COM TELHADO)",
+      "subtitle": "Voo Orbital 360° Externo — Arquitetura Completa com Cobertura, Jardim e Entorno",
+      "orbit_center": [
+        5.0,
+        15.0,
+        1.4
+      ],
+      "orbit_radius_x": 15.5,
+      "orbit_radius_y": 25.8,
+      "orbit_height": 18.6,
+      "angle_start_deg": -125.0,
+      "angle_end_deg": 235.0,
+      "cam_start": [
+        -3.890434763441215,
+        -6.134122742655986,
+        18.6
+      ],
+      "cam_end": [
+        -3.8904347634412186,
+        -6.134122742655983,
+        18.6
+      ],
+      "targ_start": [
+        5.0,
+        15.0,
+        1.4
+      ],
+      "targ_end": [
+        5.0,
+        15.0,
+        1.4
+      ],
+      "lens": 23.0,
+      "frames": 360,
+      "shot_index": 13,
+      "folder": "13_orbita_360_com_telhado",
+      "frames_dir": "13_orbita_360_com_telhado/video_frames",
+      "frame_start": 1441,
+      "frame_end": 1800
+    }
+  ]
+}

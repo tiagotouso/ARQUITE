@@ -1,0 +1,41 @@
+{
+  "shot_index": 6,
+  "room_id": "banho_suite_02",
+  "title": "06  BANHO 02 — VISAO GERAL",
+  "subtitle": "Visao Geral do Ambiente — BANHO 02 (3.15m x 1.35m)",
+  "folder": "06_banho_suite_02",
+  "frames_dir": "06_banho_suite_02/video_frames",
+  "frame_start": 511,
+  "frame_end": 600,
+  "frames": 90,
+  "fps": 24,
+  "motion": "slider",
+  "roof_visible": false,
+  "lens_mm": 16.5,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "engine": "BLENDER_EEVEE",
+  "rendered_at": "2026-12-01T18:15:41",
+  "cam_start": [
+    4.15,
+    23.903,
+    1.55
+  ],
+  "cam_end": [
+    4.2,
+    23.64222512017343,
+    1.55
+  ],
+  "targ_start": [
+    1.914786744343691,
+    23.029031063630793,
+    1.24
+  ],
+  "targ_end": [
+    1.9606946727874517,
+    22.778794954197338,
+    1.24
+  ]
+}

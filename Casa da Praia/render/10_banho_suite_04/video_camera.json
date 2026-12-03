@@ -1,0 +1,41 @@
+{
+  "shot_index": 10,
+  "room_id": "banho_suite_04",
+  "title": "10  BANHO 04 — VISAO GERAL",
+  "subtitle": "Visao Geral do Ambiente — BANHO 04 (3.15m x 1.35m)",
+  "folder": "10_banho_suite_04",
+  "frames_dir": "10_banho_suite_04/video_frames",
+  "frame_start": 901,
+  "frame_end": 990,
+  "frames": 90,
+  "fps": 24,
+  "motion": "slider",
+  "roof_visible": false,
+  "lens_mm": 16.0,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "engine": "BLENDER_EEVEE",
+  "rendered_at": "2026-12-01T18:17:44",
+  "cam_start": [
+    6.2,
+    23.903,
+    1.55
+  ],
+  "cam_end": [
+    6.249386822398798,
+    23.939999999999998,
+    1.55
+  ],
+  "targ_start": [
+    8.34977536296071,
+    22.836010830042238,
+    1.24
+  ],
+  "targ_end": [
+    8.546764254103108,
+    23.245696798008456,
+    1.24
+  ]
+}

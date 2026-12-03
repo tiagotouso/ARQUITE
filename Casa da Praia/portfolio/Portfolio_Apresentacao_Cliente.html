@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfólio de Apresentação — Casa de Praia em Condominio 10x30 - Lazer na Frente, Garagem 2 Carros, Gourmet Blindex e 4 Suites nos Fundos</title>
+<style>
+  :root { --bg: #111614; --card: #1b221f; --gold: #cfa968; --text: #f3efe6; --muted: #a9b2ad; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 60px; }
+  header { background: linear-gradient(135deg, #18221e 0%, #0d1210 100%); padding: 42px 6%; border-bottom: 1px solid rgba(207,169,104,0.3); }
+  header .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-size: 0.82rem; font-weight: 700; }
+  header h1 { font-size: 2.0rem; margin: 8px 0 16px; font-weight: 700; }
+  .stats { display: flex; flex-wrap: wrap; gap: 14px; }
+  .stat-pill { background: rgba(255,255,255,0.06); border: 1px solid rgba(207,169,104,0.28); padding: 8px 16px; border-radius: 999px; font-size: 0.9rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 26px; padding: 38px 6%; }
+  .card { background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); cursor: pointer; transition: transform 0.22s ease, box-shadow 0.22s ease; position: relative; }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 16px 34px rgba(0,0,0,0.45); border-color: var(--gold); }
+  .card img { width: 100%; height: 250px; object-fit: cover; display: block; background: #0c0f0e; }
+  .badge { position: absolute; top: 12px; right: 12px; background: rgba(17,22,20,0.86); color: var(--gold); padding: 4px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; border: 1px solid rgba(207,169,104,0.4); }
+  .card-body { padding: 16px 20px 20px; }
+  .card-body h3 { font-size: 1.08rem; margin-bottom: 5px; color: #fff; }
+  .card-body p { font-size: 0.88rem; color: var(--muted); }
+  #lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 9999; align-items: center; justify-content: center; flex-direction: column; padding: 24px; }
+  #lightbox img { max-width: 94vw; max-height: 82vh; border-radius: 8px; box-shadow: 0 0 40px rgba(0,0,0,0.8); }
+  #lightbox p { margin-top: 14px; color: var(--gold); font-size: 1.05rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Dossiê Fotográfico de Apresentação ao Cliente</div>
+  <h1>Casa de Praia em Condominio 10x30 - Lazer na Frente, Garagem 2 Carros, Gourmet Blindex e 4 Suites nos Fundos</h1>
+  <div class="stats">
+    <div class="stat-pill">📐 Terreno: <b>10.0 x 30.0 m (300 m²)</b></div>
+    <div class="stat-pill">🏠 Área Interna: <b>123.9 m²</b></div>
+    <div class="stat-pill">💧 Caixa d'Água: 2500L (ABNT)</div>
+    <div class="stat-pill">🌱 Selo Casa Sustentável Platina (Padrão Máximo Eco-Eficiência)</div>
+  </div>
+</header>
+<main class="grid">
+  
+        <div class="card" onclick="openLightbox('01_HERO_Fachada_Golden_Hour.png', 'Fachada Principal — Golden Hour (Tarde) — Luz dourada de fim de tarde valorizando a volumetria, madeira e sombras arquitetônicas.')">
+          <div class="badge">HERO EXTERIOR • Score 45/100</div>
+          <img src="01_HERO_Fachada_Golden_Hour.png" alt="Fachada Principal — Golden Hour (Tarde)" loading="lazy" />
+          <div class="card-body">
+            <h3>Fachada Principal — Golden Hour (Tarde)</h3>
+            <p>Luz dourada de fim de tarde valorizando a volumetria, madeira e sombras arquitetônicas.</p>
+          </div>
+        </div>
+        
+        <div class="card" onclick="openLightbox('02_HERO_Fachada_Noturna_Cenica.png', 'Fachada Principal — Iluminação Cênica Noturna — Arandelas duplo facho 2700K, fita de LED na marquise, balizadores e iluminação funcional 4000K na garagem.')">
+          <div class="badge">HERO NOTURNO • Score 69/100</div>
+          <img src="02_HERO_Fachada_Noturna_Cenica.png" alt="Fachada Principal — Iluminação Cênica Noturna" loading="lazy" />
+          <div class="card-body">
+            <h3>Fachada Principal — Iluminação Cênica Noturna</h3>
+            <p>Arandelas duplo facho 2700K, fita de LED na marquise, balizadores e iluminação funcional 4000K na garagem.</p>
+          </div>
+        </div>
+        
+        <div class="card" onclick="openLightbox('03_HERO_Fachada_Diurna_Manha.png', 'Fachada Principal — Luz Natural da Manhã — Insolação matinal leste sob céu azul limpo destacando revestimentos e paisagismo frontal.')">
+          <div class="badge">FACHADA DIURNA • Score 41/100</div>
+          <img src="03_HERO_Fachada_Diurna_Manha.png" alt="Fachada Principal — Luz Natural da Manhã" loading="lazy" />
+          <div class="card-body">
+            <h3>Fachada Principal — Luz Natural da Manhã</h3>
+            <p>Insolação matinal leste sob céu azul limpo destacando revestimentos e paisagismo frontal.</p>
+          </div>
+        </div>
+        
+        <div class="card" onclick="openLightbox('04_Vista_Geral_Implantacao_3D.png', 'Implantação Geral 3D & Integração com o Lote — Perspectiva geral mostrando a relação entre a residência, garagem, recuos ajardinados e área de lazer.')">
+          <div class="badge">VISTA AÉREA 3/4 • Score 43/100</div>
+          <img src="04_Vista_Geral_Implantacao_3D.png" alt="Implantação Geral 3D & Integração com o Lote" loading="lazy" />
+          <div class="card-body">
+            <h3>Implantação Geral 3D & Integração com o Lote</h3>
+            <p>Perspectiva geral mostrando a relação entre a residência, garagem, recuos ajardinados e área de lazer.</p>
+          </div>
+        </div>
+        
+        <div class="card" onclick="openLightbox('05_Planta_Baixa_Humanizada.png', 'Planta Baixa Humanizada Executiva — Layout humanizado com paginação de pisos, sombras projetadas, mobiliário, paisagismo e quadro de áreas.')">
+          <div class="badge">PLANTA HUMANIZADA • Score 59/100</div>
+          <img src="05_Planta_Baixa_Humanizada.png" alt="Planta Baixa Humanizada Executiva" loading="lazy" />
+          <div class="card-body">
+            <h3>Planta Baixa Humanizada Executiva</h3>
+            <p>Layout humanizado com paginação de pisos, sombras projetadas, mobiliário, paisagismo e quadro de áreas.</p>
+          </div>
+        </div>
+        
+        <div class="card" onclick="openLightbox('06_Destaque_Suite_04.png', 'Ambiente: Suite 04 — Fotografia arquitetônica grande-angular com materiais PBR e iluminação natural + artificial calibrada.')">
+          <div class="badge">INTERIOR & LAZER • Score 53/100</div>
+          <img src="06_Destaque_Suite_04.png" alt="Ambiente: Suite 04" loading="lazy" />
+          <div class="card-body">
+            <h3>Ambiente: Suite 04</h3>
+            <p>Fotografia arquitetônica grande-angular com materiais PBR e iluminação natural + artificial calibrada.</p>
+          </div>
+        </div>
+        
+        <div class="card" onclick="openLightbox('07_Destaque_Suite_02.png', 'Ambiente: Suite 02 — Fotografia arquitetônica grande-angular com materiais PBR e iluminação natural + artificial calibrada.')">
+          <div class="badge">INTERIOR & LAZER • Score 53/100</div>
+          <img src="07_Destaque_Suite_02.png" alt="Ambiente: Suite 02" loading="lazy" />
+          <div class="card-body">
+            <h3>Ambiente: Suite 02</h3>
+            <p>Fotografia arquitetônica grande-angular com materiais PBR e iluminação natural + artificial calibrada.</p>
+          </div>
+        </div>
+        
+        <div class="card" onclick="openLightbox('08_Destaque_Area_Gourmet_Aberta.png', 'Ambiente: Area Gourmet Aberta — Fotografia arquitetônica grande-angular com materiais PBR e iluminação natural + artificial calibrada.')">
+          <div class="badge">INTERIOR & LAZER • Score 49/100</div>
+          <img src="08_Destaque_Area_Gourmet_Aberta.png" alt="Ambiente: Area Gourmet Aberta" loading="lazy" />
+          <div class="card-body">
+            <h3>Ambiente: Area Gourmet Aberta</h3>
+            <p>Fotografia arquitetônica grande-angular com materiais PBR e iluminação natural + artificial calibrada.</p>
+          </div>
+        </div>
+        
+        <div class="card" onclick="openLightbox('09_Destaque_Suite_03.png', 'Ambiente: Suite 03 — Fotografia arquitetônica grande-angular com materiais PBR e iluminação natural + artificial calibrada.')">
+          <div class="badge">INTERIOR & LAZER • Score 49/100</div>
+          <img src="09_Destaque_Suite_03.png" alt="Ambiente: Suite 03" loading="lazy" />
+          <div class="card-body">
+            <h3>Ambiente: Suite 03</h3>
+            <p>Fotografia arquitetônica grande-angular com materiais PBR e iluminação natural + artificial calibrada.</p>
+          </div>
+        </div>
+        
+        <div class="card" onclick="openLightbox('10_Destaque_Suite_01.png', 'Ambiente: Suite 01 — Fotografia arquitetônica grande-angular com materiais PBR e iluminação natural + artificial calibrada.')">
+          <div class="badge">INTERIOR & LAZER • Score 49/100</div>
+          <img src="10_Destaque_Suite_01.png" alt="Ambiente: Suite 01" loading="lazy" />
+          <div class="card-body">
+            <h3>Ambiente: Suite 01</h3>
+            <p>Fotografia arquitetônica grande-angular com materiais PBR e iluminação natural + artificial calibrada.</p>
+          </div>
+        </div>
+        
+        <div class="card" onclick="openLightbox('11_Destaque_Garagem_E_Fachada_Frontal.png', 'Ambiente: Garagem E Fachada Frontal — Fotografia arquitetônica grande-angular com materiais PBR e iluminação natural + artificial calibrada.')">
+          <div class="badge">INTERIOR & LAZER • Score 44/100</div>
+          <img src="11_Destaque_Garagem_E_Fachada_Frontal.png" alt="Ambiente: Garagem E Fachada Frontal" loading="lazy" />
+          <div class="card-body">
+            <h3>Ambiente: Garagem E Fachada Frontal</h3>
+            <p>Fotografia arquitetônica grande-angular com materiais PBR e iluminação natural + artificial calibrada.</p>
+          </div>
+        </div>
+        
+</main>
+<div id="lightbox" onclick="this.style.display='none'">
+  <img id="lb-img" src="" alt="" />
+  <p id="lb-cap"></p>
+</div>
+<script>
+function openLightbox(src, cap) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb-cap').textContent = cap;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+</script>
+</body>
+</html>

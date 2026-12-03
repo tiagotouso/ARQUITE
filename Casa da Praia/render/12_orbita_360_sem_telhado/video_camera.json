@@ -1,0 +1,51 @@
+{
+  "shot_index": 12,
+  "room_id": null,
+  "title": "12  VISTA AEREA 360° — DISTRIBUICAO DOS COMODOS (SEM TELHADO)",
+  "subtitle": "Corte Aberto 360° — Distribuicao Interna dos Comodos, Mobilia e Terreno 10x30m",
+  "folder": "12_orbita_360_sem_telhado",
+  "frames_dir": "12_orbita_360_sem_telhado/video_frames",
+  "frame_start": 1081,
+  "frame_end": 1440,
+  "frames": 360,
+  "fps": 24,
+  "motion": "orbit_360",
+  "roof_visible": false,
+  "lens_mm": 23.0,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "engine": "BLENDER_EEVEE",
+  "rendered_at": "2026-12-01T18:20:00",
+  "cam_start": [
+    -3.890434763441215,
+    -6.134122742655986,
+    18.6
+  ],
+  "cam_end": [
+    -3.8904347634412186,
+    -6.134122742655983,
+    18.6
+  ],
+  "targ_start": [
+    5.0,
+    15.0,
+    1.2
+  ],
+  "targ_end": [
+    5.0,
+    15.0,
+    1.2
+  ],
+  "orbit_center": [
+    5.0,
+    15.0,
+    1.2
+  ],
+  "orbit_radius_x": 15.5,
+  "orbit_radius_y": 25.8,
+  "orbit_height": 18.6,
+  "angle_start_deg": -125.0,
+  "angle_end_deg": 235.0
+}

@@ -1,0 +1,41 @@
+{
+  "shot_index": 2,
+  "room_id": "banho_piscina",
+  "title": "02  BANHO AREA LAZER — VISAO GERAL",
+  "subtitle": "Visao Geral do Ambiente — BANHO AREA LAZER (1.45m x 2.20m)",
+  "folder": "02_banho_piscina",
+  "frames_dir": "02_banho_piscina/video_frames",
+  "frame_start": 91,
+  "frame_end": 180,
+  "frames": 90,
+  "fps": 24,
+  "motion": "slider",
+  "roof_visible": false,
+  "lens_mm": 16.0,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "engine": "BLENDER_EEVEE",
+  "rendered_at": "2026-12-01T18:13:21",
+  "cam_start": [
+    7.8999999999999995,
+    9.4,
+    1.55
+  ],
+  "cam_end": [
+    7.859999999999999,
+    9.490983731022897,
+    1.55
+  ],
+  "targ_start": [
+    9.726218773880374,
+    10.957217065770493,
+    1.24
+  ],
+  "targ_end": [
+    9.29429092325567,
+    11.415252305693906,
+    1.24
+  ]
+}

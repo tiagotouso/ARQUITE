@@ -1,0 +1,41 @@
+{
+  "shot_index": 7,
+  "room_id": "suite_02",
+  "title": "07  SUITE 02",
+  "subtitle": "Entrando no ambiente — SUITE 02 (3.15m x 3.70m)",
+  "folder": "07_suite_02",
+  "frames_dir": "07_suite_02/video_frames",
+  "frame_start": 601,
+  "frame_end": 690,
+  "frames": 90,
+  "fps": 24,
+  "motion": "slider",
+  "roof_visible": false,
+  "lens_mm": 18.0,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "engine": "BLENDER_EEVEE",
+  "rendered_at": "2026-12-01T18:16:09",
+  "cam_start": [
+    4.15,
+    24.700000000000003,
+    1.55
+  ],
+  "cam_end": [
+    3.933131004275741,
+    24.650000000000002,
+    1.55
+  ],
+  "targ_start": [
+    1.7000000000000002,
+    27.7,
+    1.24
+  ],
+  "targ_end": [
+    1.50636696810334,
+    27.541866357284395,
+    1.24
+  ]
+}

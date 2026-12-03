@@ -1,0 +1,51 @@
+{
+  "shot_index": 13,
+  "room_id": null,
+  "title": "13  VISTA AEREA 360° — CASA COMPLETA (COM TELHADO)",
+  "subtitle": "Voo Orbital 360° Externo — Arquitetura Completa com Cobertura, Jardim e Entorno",
+  "folder": "13_orbita_360_com_telhado",
+  "frames_dir": "13_orbita_360_com_telhado/video_frames",
+  "frame_start": 1441,
+  "frame_end": 1800,
+  "frames": 360,
+  "fps": 24,
+  "motion": "orbit_360",
+  "roof_visible": true,
+  "lens_mm": 23.0,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "engine": "BLENDER_EEVEE",
+  "rendered_at": "2026-12-01T18:21:44",
+  "cam_start": [
+    -3.890434763441215,
+    -6.134122742655986,
+    18.6
+  ],
+  "cam_end": [
+    -3.8904347634412186,
+    -6.134122742655983,
+    18.6
+  ],
+  "targ_start": [
+    5.0,
+    15.0,
+    1.4
+  ],
+  "targ_end": [
+    5.0,
+    15.0,
+    1.4
+  ],
+  "orbit_center": [
+    5.0,
+    15.0,
+    1.4
+  ],
+  "orbit_radius_x": 15.5,
+  "orbit_radius_y": 25.8,
+  "orbit_height": 18.6,
+  "angle_start_deg": -125.0,
+  "angle_end_deg": 235.0
+}

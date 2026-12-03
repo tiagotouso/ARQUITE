@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Simulador Solar e Lunar 3D (4 Estações) — Casa de Praia em Condominio 10x30 - Lazer na Frente, Garagem 2 Carros, Gourmet Blindex e 4 Suites nos Fundos</title>
+<style>
+  :root { --bg: #0d1311; --panel: rgba(20, 28, 25, 0.92); --gold: #d4ad68; --text: #f3efe6; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); overflow: hidden; height: 100vh; width: 100vw; }
+  #canvas-container { position: absolute; inset: 0; }
+  .hud-top { position: absolute; top: 16px; left: 16px; right: 16px; display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none; z-index: 10; }
+  .card { background: var(--panel); backdrop-filter: blur(10px); border: 1px solid rgba(212,173,104,0.35); border-radius: 14px; padding: 14px 18px; pointer-events: auto; box-shadow: 0 12px 32px rgba(0,0,0,0.45); }
+  .card h1 { font-size: 1.08rem; color: var(--gold); margin-bottom: 4px; }
+  .card p { font-size: 0.80rem; color: #b9c2bd; }
+  .coords-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 14px; margin-top: 8px; font-size: 0.76rem; color: #e2ece6; }
+  .hud-bottom { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); width: min(920px, 94vw); z-index: 10; }
+  .seasons-bar { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .season-btn { flex: 1; padding: 9px 12px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: #fff; font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 0.84rem; }
+  .season-btn.active { background: var(--gold); color: #111614; border-color: var(--gold); }
+  .timeline-row { display: flex; align-items: center; gap: 14px; }
+  .play-btn { background: var(--gold); color: #111614; border: none; border-radius: 9px; padding: 9px 18px; font-weight: 700; cursor: pointer; font-size: 0.88rem; min-width: 115px; }
+  input[type=range] { flex: 1; accent-color: var(--gold); cursor: pointer; }
+  .time-badge { font-size: 1.15rem; font-weight: 700; color: var(--gold); min-width: 170px; text-align: right; }
+  .astro-info { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.78rem; color: #b9c2bd; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+<div id="canvas-container"></div>
+
+<div class="hud-top">
+  <div class="card">
+    <h1>☀️🌙 Estudo Solar & Lunar 3D — 4 Estações</h1>
+    <p>Casa de Praia em Condominio 10x30 - Lazer na Frente, Garagem 2 Carros, Gourmet Blindex e 4 Suites nos Fundos</p>
+    <div class="coords-grid" id="coords-box"></div>
+  </div>
+  <div class="card" style="text-align:right">
+    <h1 id="body-active">☀️ Sol Diurno</h1>
+    <p id="alt-az-txt">Altitude: --° | Azimute: --°</p>
+    <p style="margin-top:4px;color:#86efac" id="facade-insolation">Analisando incidência nas fachadas...</p>
+    <label style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:0.78rem;cursor:pointer;">
+      <input type="checkbox" id="toggle-roof" checked onchange="toggleRoof(this.checked)" /> Mostrar Cobertura / Caixa d'Água
+    </label>
+  </div>
+</div>
+
+<div class="hud-bottom card">
+  <div class="seasons-bar">
+    <button class="season-btn active" onclick="setSeason(0, this)">☀️ Verão (21/Dez)</button>
+    <button class="season-btn" onclick="setSeason(1, this)">🍂 Outono (20/Mar)</button>
+    <button class="season-btn" onclick="setSeason(2, this)">❄️ Inverno (21/Jun)</button>
+    <button class="season-btn" onclick="setSeason(3, this)">🌸 Primavera (22/Set)</button>
+    <button class="season-btn" onclick="toggleCycle4Seasons(this)" id="cycle-btn">🔄 Animação 4 Estações</button>
+  </div>
+  <div class="timeline-row">
+    <button class="play-btn" id="play-btn" onclick="togglePlay()">⏸ Pausar</button>
+    <input type="range" id="hour-slider" min="0" max="24" step="0.05" value="10.0" oninput="onSlider(this.value)" />
+    <div class="time-badge" id="clock-txt">10:00h (Manhã)</div>
+  </div>
+  <div class="astro-info">
+    <span>Arraste com o botão esquerdo para girar 360° • Scroll para zoom • Botão direito para mover</span>
+    <span>Latitude: -23.5500° | Norte: -0.0°</span>
+  </div>
+</div>
+
+<script>
+const SPEC = {"project_name": "Casa de Praia em Condominio 10x30 - Lazer na Frente, Garagem 2 Carros, Gourmet Blindex e 4 Suites nos Fundos", "wall_material": "reboco_praia", "beach_house_features": {"perimeter_wall_height": 1.0, "perimeter_wall_style": "cerca_praiana", "car_gate": {"x1": 0.5, "x2": 5.3, "y": 0.0, "height": 1.0, "material": "madeira_natural"}, "pedestrian_gate": {"x1": 7.6, "x2": 8.6, "y": 0.0, "height": 1.0, "material": "madeira_natural"}, "blindex_panels": [{"id": "blindex_gourmet_oeste", "wall_type": "v", "x": 1.2, "y1": 11.8, "y2": 16.8, "z1": 0.06, "z2": 2.46}, {"id": "blindex_gourmet_sul_esq", "wall_type": "h", "y": 11.3, "x1": 1.5, "x2": 3.25, "z1": 0.06, "z2": 2.46}], "outdoor_shower": {"x1": 6.55, "y1": 9.85, "x2": 7.4, "y2": 10.95, "wall_side": "+x"}}, "lot": {"width": 10.0, "length": 30.0, "wall_thickness": 0.15}, "house_bounds": {"x_min": 1.2, "x_max": 9.2, "y_min": 11.3, "y_max": 28.2}, "walls_h": [{"id": "wh_lot_south", "x1": 0.0, "x2": 10.0, "y": 0.0, "t": 0.15, "is_perimeter": true, "height": 1.0}, {"id": "wh_lot_north", "x1": 0.0, "x2": 10.0, "y": 29.85, "t": 0.15, "is_perimeter": true, "height": 1.0}, {"id": "wh_bext_sul", "x1": 7.45, "x2": 9.2, "y": 8.95, "t": 0.15}, {"id": "wh_gourmet_sul", "x1": 1.2, "x2": 9.2, "y": 11.3, "t": 0.15}, {"id": "wh_gourmet_suites", "x1": 1.2, "x2": 9.2, "y": 17.35, "t": 0.15}, {"id": "wh_s1_b1", "x1": 1.2, "x2": 4.65, "y": 21.2, "t": 0.15}, {"id": "wh_b1_b2", "x1": 1.2, "x2": 4.65, "y": 22.7, "t": 0.15}, {"id": "wh_b2_s2", "x1": 1.2, "x2": 4.65, "y": 24.2, "t": 0.15}, {"id": "wh_s3_b3", "x1": 5.75, "x2": 9.2, "y": 21.2, "t": 0.15}, {"id": "wh_b3_b4", "x1": 5.75, "x2": 9.2, "y": 22.7, "t": 0.15}, {"id": "wh_b4_s4", "x1": 5.75, "x2": 9.2, "y": 24.2, "t": 0.15}, {"id": "wh_casa_norte", "x1": 1.2, "x2": 9.2, "y": 28.05, "t": 0.15}], "walls_v": [{"id": "wv_lot_west", "y1": 0.15, "y2": 29.85, "x": 0.0, "t": 0.15, "is_perimeter": true, "height": 1.0}, {"id": "wv_lot_east", "y1": 0.15, "y2": 29.85, "x": 9.85, "t": 0.15, "is_perimeter": true, "height": 1.0}, {"id": "wv_bext_oeste", "y1": 9.1, "y2": 11.3, "x": 7.45, "t": 0.15}, {"id": "wv_bext_leste", "y1": 9.1, "y2": 11.3, "x": 9.05, "t": 0.15}, {"id": "wv_casa_oeste", "y1": 11.45, "y2": 28.05, "x": 1.2, "t": 0.15}, {"id": "wv_circ_oeste", "y1": 17.5, "y2": 28.05, "x": 4.5, "t": 0.15}, {"id": "wv_circ_leste", "y1": 17.5, "y2": 28.05, "x": 5.75, "t": 0.15}, {"id": "wv_casa_leste", "y1": 11.45, "y2": 28.05, "x": 9.05, "t": 0.15}], "openings": [{"id": "op_portao_carro", "wall_type": "h", "wall_id": "wh_lot_south", "pos": 0.5, "width": 4.8, "height": 1.0, "has_threshold": false}, {"id": "op_portao_pedestre", "wall_type": "h", "wall_id": "wh_lot_south", "pos": 7.6, "width": 1.0, "height": 1.0, "has_threshold": false}, {"id": "op_gourmet_piscina", "wall_type": "h", "wall_id": "wh_gourmet_sul", "pos": 3.45, "width": 3.5, "height": 2.4}, {"id": "op_gourmet_circ", "wall_type": "h", "wall_id": "wh_gourmet_suites", "pos": 4.75, "width": 0.9, "height": 2.2}], "doors": [{"id": "d_banho_piscina", "wall_type": "h", "wall_id": "wh_bext_sul", "pos": 7.7, "width": 0.7, "height": 2.1, "hinge": "left", "swing": "+y", "room": "banho_piscina", "has_threshold": true}, {"id": "d_suite_01", "wall_type": "v", "wall_id": "wv_circ_oeste", "pos": 20.1, "width": 0.8, "height": 2.1, "hinge": "top", "swing": "-x", "room": "suite_01", "has_threshold": true}, {"id": "d_banho_01", "wall_type": "h", "wall_id": "wh_s1_b1", "pos": 3.55, "width": 0.7, "height": 2.1, "hinge": "right", "swing": "+y", "room": "banho_suite_01", "has_threshold": true}, {"id": "d_suite_02", "wall_type": "v", "wall_id": "wv_circ_oeste", "pos": 24.5, "width": 0.8, "height": 2.1, "hinge": "bottom", "swing": "-x", "room": "suite_02", "has_threshold": true}, {"id": "d_banho_02", "wall_type": "h", "wall_id": "wh_b2_s2", "pos": 3.55, "width": 0.7, "height": 2.1, "hinge": "right", "swing": "-y", "room": "banho_suite_02", "has_threshold": true}, {"id": "d_suite_03", "wall_type": "v", "wall_id": "wv_circ_leste", "pos": 20.1, "width": 0.8, "height": 2.1, "hinge": "top", "swing": "+x", "room": "suite_03", "has_threshold": true}, {"id": "d_banho_03", "wall_type": "h", "wall_id": "wh_s3_b3", "pos": 6.05, "width": 0.7, "height": 2.1, "hinge": "left", "swing": "+y", "room": "banho_suite_03", "has_threshold": true}, {"id": "d_suite_04", "wall_type": "v", "wall_id": "wv_circ_leste", "pos": 24.5, "width": 0.8, "height": 2.1, "hinge": "bottom", "swing": "+x", "room": "suite_04", "has_threshold": true}, {"id": "d_banho_04", "wall_type": "h", "wall_id": "wh_b4_s4", "pos": 6.05, "width": 0.7, "height": 2.1, "hinge": "left", "swing": "-y", "room": "banho_suite_04", "has_threshold": true}], "windows": [{"id": "w_banho_piscina", "wall_type": "v", "wall_id": "wv_bext_leste", "pos": 9.7, "width": 0.8, "sill": 1.5, "height": 0.6, "sliding": false}, {"id": "w_blindex_gourmet_sul_esq", "wall_type": "h", "wall_id": "wh_gourmet_sul", "pos": 1.5, "width": 1.75, "sill": 0.05, "height": 2.35, "sliding": true}, {"id": "w_blindex_gourmet_oeste", "wall_type": "v", "wall_id": "wv_casa_oeste", "pos": 11.8, "width": 5.0, "sill": 0.05, "height": 2.35, "sliding": true}, {"id": "w_blindex_gourmet_leste", "wall_type": "v", "wall_id": "wv_casa_leste", "pos": 12.1, "width": 2.4, "sill": 0.9, "height": 1.3, "sliding": true}, {"id": "w_suite_01_oeste", "wall_type": "v", "wall_id": "wv_casa_oeste", "pos": 18.6, "width": 1.6, "sill": 0.9, "height": 1.2, "sliding": true}, {"id": "w_suite_03_leste", "wall_type": "v", "wall_id": "wv_casa_leste", "pos": 18.6, "width": 1.6, "sill": 0.9, "height": 1.2, "sliding": true}, {"id": "w_banho_01", "wall_type": "v", "wall_id": "wv_casa_oeste", "pos": 21.6, "width": 0.8, "sill": 1.5, "height": 0.6, "sliding": false}, {"id": "w_banho_02", "wall_type": "v", "wall_id": "wv_casa_oeste", "pos": 23.1, "width": 0.8, "sill": 1.5, "height": 0.6, "sliding": false}, {"id": "w_banho_03", "wall_type": "v", "wall_id": "wv_casa_leste", "pos": 21.6, "width": 0.8, "sill": 1.5, "height": 0.6, "sliding": false}, {"id": "w_banho_04", "wall_type": "v", "wall_id": "wv_casa_leste", "pos": 23.1, "width": 0.8, "sill": 1.5, "height": 0.6, "sliding": false}, {"id": "w_suite_02_norte", "wall_type": "h", "wall_id": "wh_casa_norte", "pos": 2.1, "width": 1.6, "sill": 0.9, "height": 1.2, "sliding": true}, {"id": "w_circ_norte", "wall_type": "h", "wall_id": "wh_casa_norte", "pos": 4.85, "width": 0.7, "sill": 1.1, "height": 1.0, "sliding": false}, {"id": "w_suite_04_norte", "wall_type": "h", "wall_id": "wh_casa_norte", "pos": 6.7, "width": 1.6, "sill": 0.9, "height": 1.2, "sliding": true}], "rooms": [{"id": "garagem", "name": "GARAGEM 2 CARROS", "x1": 0.4, "y1": 0.3, "x2": 5.4, "y2": 5.05, "floor_type": "pedra", "label_pos": [2.9, 2.65], "is_indoor": false}, {"id": "area_piscina", "name": "AREA PISCINA & DUCHA", "x1": 1.1, "y1": 5.3, "x2": 7.3, "y2": 11.15, "floor_type": "deck", "label_pos": [4.2, 8.2], "is_indoor": false}, {"id": "banho_piscina", "name": "BANHO AREA LAZER", "x1": 7.6, "y1": 9.1, "x2": 9.05, "y2": 11.3, "floor_type": "porcelanato_claro", "label_pos": [8.32, 10.2], "is_indoor": true}, {"id": "area_gourmet_aberta", "name": "AREA GOURMET ABERTA & LOUNGE (BLINDEX)", "x1": 1.35, "y1": 11.45, "x2": 9.05, "y2": 17.35, "floor_type": "porcelanato_bege", "label_pos": [5.2, 14.4], "is_indoor": true}, {"id": "suite_01", "name": "SUITE 01", "x1": 1.35, "y1": 17.5, "x2": 4.5, "y2": 21.2, "floor_type": "madeira_clara", "label_pos": [2.92, 19.35], "is_indoor": true}, {"id": "banho_suite_01", "name": "BANHO 01", "x1": 1.35, "y1": 21.35, "x2": 4.5, "y2": 22.7, "floor_type": "porcelanato_claro", "label_pos": [2.92, 22.02], "is_indoor": true}, {"id": "banho_suite_02", "name": "BANHO 02", "x1": 1.35, "y1": 22.85, "x2": 4.5, "y2": 24.2, "floor_type": "porcelanato_claro", "label_pos": [2.92, 23.52], "is_indoor": true}, {"id": "suite_02", "name": "SUITE 02", "x1": 1.35, "y1": 24.35, "x2": 4.5, "y2": 28.05, "floor_type": "madeira_clara", "label_pos": [2.92, 26.2], "is_indoor": true}, {"id": "corredor_central", "name": "CIRCULACAO", "x1": 4.65, "y1": 17.5, "x2": 5.75, "y2": 28.05, "floor_type": "porcelanato_bege", "label_pos": [5.2, 22.75], "is_indoor": true}, {"id": "suite_03", "name": "SUITE 03", "x1": 5.9, "y1": 17.5, "x2": 9.05, "y2": 21.2, "floor_type": "madeira_clara", "label_pos": [7.48, 19.35], "is_indoor": true}, {"id": "banho_suite_03", "name": "BANHO 03", "x1": 5.9, "y1": 21.35, "x2": 9.05, "y2": 22.7, "floor_type": "porcelanato_claro", "label_pos": [7.48, 22.02], "is_indoor": true}, {"id": "banho_suite_04", "name": "BANHO 04", "x1": 5.9, "y1": 22.85, "x2": 9.05, "y2": 24.2, "floor_type": "porcelanato_claro", "label_pos": [7.48, 23.52], "is_indoor": true}, {"id": "suite_04", "name": "SUITE 04", "x1": 5.9, "y1": 24.35, "x2": 9.05, "y2": 28.05, "floor_type": "madeira_clara", "label_pos": [7.48, 26.2], "is_indoor": true}], "furniture": [{"id": "box_bext", "type": "shower", "name": "Box Chuveiro Banho Piscina", "room": "banho_piscina", "x1": 7.62, "y1": 10.35, "x2": 9.02, "y2": 11.27, "height": 2.1, "facing": "-y", "color": "#D5EEF5"}, {"id": "vaso_bext", "type": "toilet", "name": "Vaso Sanitario Piscina", "room": "banho_piscina", "x1": 8.5, "y1": 9.75, "x2": 9.02, "y2": 10.25, "height": 0.78, "facing": "-x", "color": "#FFFFFF"}, {"id": "pia_bext", "type": "vanity", "name": "Bancada Pia Piscina", "room": "banho_piscina", "x1": 8.52, "y1": 9.15, "x2": 9.02, "y2": 9.68, "height": 0.85, "facing": "-x", "color": "#E6D8C8"}, {"id": "tapete_lounge", "type": "rug", "name": "Tapete Fibra Natural Lounge", "room": "area_gourmet_aberta", "is_flat": true, "x1": 1.6, "y1": 12.4, "x2": 4.4, "y2": 15.8, "height": 0.02, "facing": "+x", "color": "#D9CBB5"}, {"id": "sofa_gourmet_1", "type": "sofa", "name": "Sofa Amplo Lounge Praia", "room": "area_gourmet_aberta", "x1": 1.65, "y1": 12.7, "x2": 2.55, "y2": 15.5, "height": 0.85, "facing": "+x", "color": "#DDD4C7"}, {"id": "mesa_centro_lounge", "type": "coffee_table", "name": "Mesa Centro Madeira", "room": "area_gourmet_aberta", "x1": 2.95, "y1": 13.45, "x2": 3.75, "y2": 14.75, "height": 0.42, "facing": "+x", "color": "#B58D67"}, {"id": "tv_lounge_gourmet", "type": "tv_panel", "name": "Painel TV Area Gourmet", "room": "area_gourmet_aberta", "x1": 1.9, "y1": 17.02, "x2": 3.9, "y2": 17.32, "height": 1.75, "facing": "-y", "color": "#8C6D4F"}, {"id": "mesa_jantar_gourmet", "type": "dining_table", "name": "Mesa Gourmet 8 Lugares", "room": "area_gourmet_aberta", "x1": 5.2, "y1": 12.9, "x2": 7.2, "y2": 15.5, "height": 0.76, "facing": "+y", "color": "#A67C52"}, {"id": "bancada_gourmet", "type": "kitchen_counter", "name": "Bancada Gourmet com Pia e Churrasqueira", "room": "area_gourmet_aberta", "x1": 8.35, "y1": 11.65, "x2": 9.02, "y2": 15.05, "height": 0.92, "facing": "-x", "color": "#4A4A48"}, {"id": "fogao_gourmet", "type": "stove", "name": "Cooktop / Churrasqueira Gourmet", "room": "area_gourmet_aberta", "x1": 8.35, "y1": 15.15, "x2": 9.02, "y2": 15.95, "height": 0.92, "facing": "-x", "color": "#2E2E2E"}, {"id": "geladeira_gourmet", "type": "fridge", "name": "Geladeira Duplex Gourmet", "room": "area_gourmet_aberta", "x1": 8.25, "y1": 16.15, "x2": 9.02, "y2": 17.05, "height": 1.85, "facing": "-x", "color": "#C9CED4"}, {"id": "cama_s1", "type": "bed_double", "name": "Cama Casal Suite 01", "room": "suite_01", "x1": 1.4, "y1": 18.8, "x2": 3.35, "y2": 20.4, "height": 0.55, "facing": "+x", "color": "#EFE8DC"}, {"id": "criado_s1", "type": "nightstand", "name": "Criado-Mudo S1", "room": "suite_01", "x1": 1.4, "y1": 20.5, "x2": 1.85, "y2": 21.0, "height": 0.55, "facing": "+x", "color": "#C9A882"}, {"id": "armario_s1", "type": "wardrobe", "name": "Armario Suite 01", "room": "suite_01", "x1": 1.45, "y1": 17.55, "x2": 3.45, "y2": 18.15, "height": 2.35, "facing": "+y", "has_maleiro": true, "door_style": "sliding", "color": "#D7C2A8"}, {"id": "tv_s1", "type": "tv_panel", "name": "Painel TV Suite 01", "room": "suite_01", "x1": 4.2, "y1": 18.8, "x2": 4.48, "y2": 20.0, "height": 1.65, "facing": "-x", "color": "#8C6D4F"}, {"id": "box_b1", "type": "shower", "name": "Box Chuveiro B1", "room": "banho_suite_01", "x1": 1.38, "y1": 21.4, "x2": 2.25, "y2": 22.65, "height": 2.1, "facing": "+x", "color": "#D5EEF5"}, {"id": "vaso_b1", "type": "toilet", "name": "Vaso Sanitario B1", "room": "banho_suite_01", "x1": 2.45, "y1": 22.0, "x2": 2.9, "y2": 22.65, "height": 0.78, "facing": "-y", "color": "#FFFFFF"}, {"id": "pia_b1", "type": "vanity", "name": "Bancada Pia B1", "room": "banho_suite_01", "x1": 3.05, "y1": 22.15, "x2": 4.4, "y2": 22.67, "height": 0.85, "facing": "-y", "color": "#E6D8C8"}, {"id": "box_b2", "type": "shower", "name": "Box Chuveiro B2", "room": "banho_suite_02", "x1": 1.38, "y1": 22.9, "x2": 2.25, "y2": 24.15, "height": 2.1, "facing": "+x", "color": "#D5EEF5"}, {"id": "vaso_b2", "type": "toilet", "name": "Vaso Sanitario B2", "room": "banho_suite_02", "x1": 2.45, "y1": 22.9, "x2": 2.9, "y2": 23.55, "height": 0.78, "facing": "+y", "color": "#FFFFFF"}, {"id": "pia_b2", "type": "vanity", "name": "Bancada Pia B2", "room": "banho_suite_02", "x1": 3.05, "y1": 22.88, "x2": 4.4, "y2": 23.4, "height": 0.85, "facing": "+y", "color": "#E6D8C8"}, {"id": "cama_s2", "type": "bed_double", "name": "Cama Casal Suite 02", "room": "suite_02", "x1": 1.4, "y1": 25.5, "x2": 3.35, "y2": 27.1, "height": 0.55, "facing": "+x", "color": "#EFE8DC"}, {"id": "criado_s2", "type": "nightstand", "name": "Criado-Mudo S2", "room": "suite_02", "x1": 1.4, "y1": 24.9, "x2": 1.85, "y2": 25.4, "height": 0.55, "facing": "+x", "color": "#C9A882"}, {"id": "armario_s2", "type": "wardrobe", "name": "Armario Suite 02", "room": "suite_02", "x1": 1.45, "y1": 27.4, "x2": 3.45, "y2": 28.0, "height": 2.35, "facing": "-y", "has_maleiro": true, "door_style": "sliding", "color": "#D7C2A8"}, {"id": "tv_s2", "type": "tv_panel", "name": "Painel TV Suite 02", "room": "suite_02", "x1": 4.2, "y1": 25.7, "x2": 4.48, "y2": 26.9, "height": 1.65, "facing": "-x", "color": "#8C6D4F"}, {"id": "cama_s3", "type": "bed_double", "name": "Cama Casal Suite 03", "room": "suite_03", "x1": 7.05, "y1": 18.8, "x2": 9.0, "y2": 20.4, "height": 0.55, "facing": "-x", "color": "#EFE8DC"}, {"id": "criado_s3", "type": "nightstand", "name": "Criado-Mudo S3", "room": "suite_03", "x1": 8.55, "y1": 20.5, "x2": 9.0, "y2": 21.0, "height": 0.55, "facing": "-x", "color": "#C9A882"}, {"id": "armario_s3", "type": "wardrobe", "name": "Armario Suite 03", "room": "suite_03", "x1": 6.95, "y1": 17.55, "x2": 8.95, "y2": 18.15, "height": 2.35, "facing": "+y", "has_maleiro": true, "door_style": "sliding", "color": "#D7C2A8"}, {"id": "tv_s3", "type": "tv_panel", "name": "Painel TV Suite 03", "room": "suite_03", "x1": 5.92, "y1": 18.8, "x2": 6.2, "y2": 20.0, "height": 1.65, "facing": "+x", "color": "#8C6D4F"}, {"id": "box_b3", "type": "shower", "name": "Box Chuveiro B3", "room": "banho_suite_03", "x1": 8.15, "y1": 21.4, "x2": 9.02, "y2": 22.65, "height": 2.1, "facing": "-x", "color": "#D5EEF5"}, {"id": "vaso_b3", "type": "toilet", "name": "Vaso Sanitario B3", "room": "banho_suite_03", "x1": 7.5, "y1": 22.0, "x2": 7.95, "y2": 22.65, "height": 0.78, "facing": "-y", "color": "#FFFFFF"}, {"id": "pia_b3", "type": "vanity", "name": "Bancada Pia B3", "room": "banho_suite_03", "x1": 6.0, "y1": 22.15, "x2": 7.35, "y2": 22.67, "height": 0.85, "facing": "-y", "color": "#E6D8C8"}, {"id": "box_b4", "type": "shower", "name": "Box Chuveiro B4", "room": "banho_suite_04", "x1": 8.15, "y1": 22.9, "x2": 9.02, "y2": 24.15, "height": 2.1, "facing": "-x", "color": "#D5EEF5"}, {"id": "vaso_b4", "type": "toilet", "name": "Vaso Sanitario B4", "room": "banho_suite_04", "x1": 7.5, "y1": 22.9, "x2": 7.95, "y2": 23.55, "height": 0.78, "facing": "+y", "color": "#FFFFFF"}, {"id": "pia_b4", "type": "vanity", "name": "Bancada Pia B4", "room": "banho_suite_04", "x1": 6.0, "y1": 22.88, "x2": 7.35, "y2": 23.4, "height": 0.85, "facing": "+y", "color": "#E6D8C8"}, {"id": "cama_s4", "type": "bed_double", "name": "Cama Casal Suite 04", "room": "suite_04", "x1": 7.05, "y1": 25.5, "x2": 9.0, "y2": 27.1, "height": 0.55, "facing": "-x", "color": "#EFE8DC"}, {"id": "criado_s4", "type": "nightstand", "name": "Criado-Mudo S4", "room": "suite_04", "x1": 8.55, "y1": 24.9, "x2": 9.0, "y2": 25.4, "height": 0.55, "facing": "-x", "color": "#C9A882"}, {"id": "armario_s4", "type": "wardrobe", "name": "Armario Suite 04", "room": "suite_04", "x1": 6.95, "y1": 27.4, "x2": 8.95, "y2": 28.0, "height": 2.35, "facing": "-y", "has_maleiro": true, "door_style": "sliding", "color": "#D7C2A8"}, {"id": "tv_s4", "type": "tv_panel", "name": "Painel TV Suite 04", "room": "suite_04", "x1": 5.92, "y1": 25.7, "x2": 6.2, "y2": 26.9, "height": 1.65, "facing": "+x", "color": "#8C6D4F"}], "garden": [{"id": "carro_garagem_1", "type": "car", "name": "Carro 01 Garagem", "x1": 0.65, "y1": 0.65, "x2": 2.5, "y2": 4.55}, {"id": "carro_garagem_2", "type": "car", "name": "Carro 02 Garagem", "x1": 3.05, "y1": 0.65, "x2": 4.9, "y2": 4.55}, {"id": "pergolado_garagem", "type": "pergola", "name": "Pergolado Garagem 2 Carros", "x1": 0.45, "y1": 0.4, "x2": 5.25, "y2": 4.9, "is_overhead": true}, {"id": "arvore_frente_dir", "type": "tree", "name": "Palmeira Jardim Frontal", "x1": 8.75, "y1": 1.8, "x2": 9.65, "y2": 2.7, "cx": 9.2, "cy": 2.25, "r": 0.45}, {"id": "arvore_frente_centro", "type": "tree", "name": "Coqueiro Jardim Frontal", "x1": 5.9, "y1": 2.0, "x2": 6.8, "y2": 2.9, "cx": 6.35, "cy": 2.45, "r": 0.45}, {"id": "deck_piscina", "type": "deck", "name": "Deck Madeira Cumaru Piscina", "x1": 1.1, "y1": 5.3, "x2": 7.3, "y2": 11.15, "is_walkable_surface": true}, {"id": "piscina_praia", "type": "pool", "name": "Piscina de Lazer 3.6x4.9m", "x1": 1.45, "y1": 5.75, "x2": 5.05, "y2": 10.65}, {"id": "espreguicadeira_1", "type": "lounger", "name": "Espreguicadeira Sol 01", "x1": 5.45, "y1": 5.85, "x2": 6.2, "y2": 7.55}, {"id": "espreguicadeira_2", "type": "lounger", "name": "Espreguicadeira Sol 02", "x1": 5.45, "y1": 8.05, "x2": 6.2, "y2": 9.75}, {"id": "pergolado_lazer", "type": "pergola", "name": "Pergolado Relaxante Piscina", "x1": 5.25, "y1": 5.55, "x2": 7.1, "y2": 10.15, "is_overhead": true}, {"id": "poltrona_ext_1", "type": "outdoor_chair", "name": "Poltrona Externa 01", "x1": 7.65, "y1": 6.2, "x2": 8.4, "y2": 6.95}, {"id": "poltrona_ext_2", "type": "outdoor_chair", "name": "Poltrona Externa 02", "x1": 8.65, "y1": 6.2, "x2": 9.4, "y2": 6.95}, {"id": "arvore_fundo_esq", "type": "tree", "name": "Palmeira Fundo Oeste", "x1": 0.35, "y1": 28.65, "x2": 1.25, "y2": 29.55, "cx": 0.8, "cy": 29.1, "r": 0.45}, {"id": "arvore_fundo_dir", "type": "tree", "name": "Palmeira Fundo Leste", "x1": 8.4, "y1": 28.6, "x2": 9.3, "y2": 29.5, "cx": 8.85, "cy": 29.05, "r": 0.45}], "water_tank": {"id": "caixa_dagua_principal", "name": "Caixa d'Água 2500L + Barrilete Hidráulico", "capacity_liters": 2500, "estimated_residents": 8, "autonomy_hours": 48, "material": "polietileno_tripla_camada_antibacteriano", "cx": 7.48, "cy": 23.52, "radius": 0.9, "base_z": 3.18, "height": 1.22, "enclosure": {"x1": 6.3, "y1": 22.34, "x2": 8.66, "y2": 24.7, "z1": 2.96, "z2": 4.62, "has_roof_lid": true}, "access_hatch": {"x1": 4.9, "y1": 22.47, "x2": 5.5, "y2": 23.07, "room": "corredor_central"}, "wet_rooms_served": ["banho_piscina", "banho_suite_01", "banho_suite_02", "banho_suite_03", "banho_suite_04"], "pipes": {"inlet_dn": "25mm (3/4\") - Alimentação com Boia de Vazão Total", "outlet_dn": "50mm (1.1/2\") - Barrilete Geral e Colunas de Distribuição", "overflow_dn": "32mm (1\") - Extravasor (Ladrão) com Tela Anti-Insetos", "cleanout_dn": "32mm (1\") - Tubulação de Limpeza com Registro de Esfera"}}, "sustainability": {"certification_target": "Selo Casa Sustentável Platina (Padrão Máximo Eco-Eficiência)", "sustainability_score": 92, "wall_system": "reboco_praia", "permeability_rate_pct": 58.7, "window_to_floor_ratio_pct": 24.0, "solar_pv": {"num_panels": 12, "panel_power_wp": 550, "total_kwp": 6.6, "est_monthly_kwh": 747, "tilt_deg": 18, "orientation": "Norte", "array_bounds": {"x1": 2.88, "y1": 12.4, "x2": 7.52, "y2": 18.85, "z": 3.12}}, "solar_thermal_water": {"boiler_liters": 400, "collector_area_m2": 4.0}, "rainwater_cistern": {"capacity_liters": 5000, "cx": 2.9, "cy": 1.65, "radius": 0.95, "is_underground": true, "uses": ["Irrigação do jardim", "Descarga sanitária (duplo fluxo 3/6L)", "Lavagem externa"]}, "ev_charger": {"power_kw": 7.4, "type": "Wallbox Tipo 2 Inteligente", "room": "garagem"}, "bioclimatic_features": ["Ventilação cruzada natural e exaustão térmica", "Iluminação 100% LED de alta eficiência (IRC >= 90) com circuitos setorizados", "Metais hidrossanitários com arejadores econômicos e bacias dual-flush (redução de 45% no consumo de água)", "Pisos externos drenantes e paisagismo nativo de baixa demanda hídrica"]}, "site_coordinates": {"points": [[0.0, 0.0], [10.0, 0.0], [10.0, 30.0], [0.0, 30.0]], "latitude": -23.55, "longitude": -46.63, "north_angle_deg": -0.0}};
+const FOUR_PTS = [[0.0, 0.0], [10.0, 0.0], [10.0, 30.0], [0.0, 30.0]];
+const SEASONS = [{"key": "verao", "name": "Verão (Solstício 21/Dez)", "decl_sun": -23.44, "decl_moon": 18.5, "color": "#F97316", "rgb": [249, 115, 22]}, {"key": "outono", "name": "Outono (Equinócio 20/Mar)", "decl_sun": 0.0, "decl_moon": -4.0, "color": "#EAB308", "rgb": [234, 179, 8]}, {"key": "inverno", "name": "Inverno (Solstício 21/Jun)", "decl_sun": 23.44, "decl_moon": -23.0, "color": "#38BDF8", "rgb": [56, 189, 248]}, {"key": "primavera", "name": "Primavera (Equinócio 22/Set)", "decl_sun": 0.0, "decl_moon": 6.0, "color": "#10B981", "rgb": [16, 185, 129]}];
+const LAT_DEG = -23.55;
+const NORTH_ANGLE_DEG = -0.0;
+
+const cbox = document.getElementById('coords-box');
+FOUR_PTS.forEach((pt, idx) => {
+  const d = document.createElement('div');
+  d.innerHTML = `<b>Ponto ${idx+1}:</b> (${pt[0]}, ${pt[1]})`;
+  cbox.appendChild(d);
+});
+
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x87CEEB);
+
+const lotW = SPEC.lot.width;
+const lotL = SPEC.lot.length;
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.2, 500);
+camera.position.set(lotW * 0.5 - 16, 17, lotL * 0.5 + 19);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+container.appendChild(renderer.domElement);
+
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.target.set(lotW * 0.5, 1.2, lotL * 0.5);
+controls.enableDamping = true;
+
+function to3D(x, y, z) {
+  return new THREE.Vector3(x, z, lotL - y);
+}
+
+function addBox3D(x1, y1, z1, x2, y2, z2, colorHex, parentGroup, castShadow=true, opacity=1.0) {
+  const w = Math.abs(x2 - x1);
+  const d = Math.abs(y2 - y1);
+  const h = Math.abs(z2 - z1);
+  if (w < 0.005 || d < 0.005 || h < 0.005) return null;
+  const geom = new THREE.BoxGeometry(w, h, d);
+  const mat = new THREE.MeshStandardMaterial({
+    color: colorHex,
+    roughness: 0.65,
+    transparent: opacity < 1.0,
+    opacity: opacity
+  });
+  const mesh = new THREE.Mesh(geom, mat);
+  const cx = (x1 + x2) * 0.5;
+  const cy = (y1 + y2) * 0.5;
+  const cz = (z1 + z2) * 0.5;
+  mesh.position.copy(to3D(cx, cy, cz));
+  mesh.castShadow = castShadow;
+  mesh.receiveShadow = true;
+  (parentGroup || scene).add(mesh);
+  return mesh;
+}
+
+addBox3D(-40, -40, -0.15, lotW + 40, lotL + 40, -0.02, 0x3b692f, scene, false);
+addBox3D(0, 0, -0.02, lotW, lotL, 0.02, 0x5c9448, scene, false);
+
+const cornerLocal = [[0,0], [lotW,0], [lotW,lotL], [0,lotL]];
+cornerLocal.forEach((c, i) => {
+  const postG = new THREE.CylinderGeometry(0.14, 0.14, 1.2, 16);
+  const postM = new THREE.MeshStandardMaterial({ color: 0xd4ad68 });
+  const post = new THREE.Mesh(postG, postM);
+  post.position.copy(to3D(c[0], c[1], 0.6));
+  scene.add(post);
+});
+
+const floorColors = {
+  porcelanato_bege: 0xefe9de,
+  porcelanato_claro: 0xf5f3ee,
+  ceramica_clara: 0xe3ecef,
+  madeira_clara: 0xc89664,
+  piso_garagem: 0xc8c4bc
+};
+(SPEC.rooms || []).forEach(rm => {
+  if (rm.floor_type === 'grama') return;
+  const col = floorColors[rm.floor_type] || 0xefe9de;
+  addBox3D(rm.x1, rm.y1, 0.02, rm.x2, rm.y2, 0.06, col, scene, false);
+});
+
+const wallColor = SPEC.wall_material === 'tijolo_ecologico' ? 0xa45737 : 0xf2eee7;
+const perimColor = SPEC.wall_material === 'tijolo_ecologico' ? 0x8c472b : 0xd6d0c4;
+const wallsH = {};
+const wallsV = {};
+(SPEC.walls_h || []).forEach(w => wallsH[w.id] = w);
+(SPEC.walls_v || []).forEach(w => wallsV[w.id] = w);
+
+const opsByWall = {};
+Object.keys(wallsH).concat(Object.keys(wallsV)).forEach(k => opsByWall[k] = []);
+(SPEC.doors || []).forEach(d => opsByWall[d.wall_id]?.push({ p1: d.pos, p2: d.pos + d.width, z1: 0.06, z2: 2.16 }));
+(SPEC.windows || []).forEach(w => opsByWall[w.wall_id]?.push({ p1: w.pos, p2: w.pos + w.width, z1: 0.06 + (w.sill || 0.9), z2: 0.06 + (w.sill || 0.9) + (w.height || 1.2), isWin: true }));
+(SPEC.openings || []).forEach(o => opsByWall[o.wall_id]?.push({ p1: o.pos, p2: o.pos + o.width, z1: 0.06, z2: 2.26 }));
+
+Object.values(wallsH).forEach(wh => {
+  const isP = !!wh.is_perimeter;
+  const zTop = isP ? 2.20 : 2.96;
+  const col = isP ? perimColor : wallColor;
+  const ops = (opsByWall[wh.id] || []).sort((a,b) => a.p1 - b.p1);
+  let curr = wh.x1;
+  ops.forEach(op => {
+    if (op.p1 > curr + 0.01) addBox3D(curr, wh.y, 0.06, op.p1, wh.y + wh.t, zTop, col);
+    if (op.z1 > 0.07) addBox3D(op.p1, wh.y, 0.06, op.p2, wh.y + wh.t, op.z1, col);
+    if (op.z2 < zTop - 0.01) addBox3D(op.p1, wh.y, op.z2, op.p2, wh.y + wh.t, zTop, col);
+    if (op.isWin) addBox3D(op.p1, wh.y + 0.04, op.z1, op.p2, wh.y + wh.t - 0.04, op.z2, 0x88d4f2, scene, false, 0.35);
+    curr = op.p2;
+  });
+  if (curr < wh.x2 - 0.01) addBox3D(curr, wh.y, 0.06, wh.x2, wh.y + wh.t, zTop, col);
+});
+
+Object.values(wallsV).forEach(wv => {
+  const isP = !!wv.is_perimeter;
+  const zTop = isP ? 2.20 : 2.96;
+  const col = isP ? perimColor : wallColor;
+  const ops = (opsByWall[wv.id] || []).sort((a,b) => a.p1 - b.p1);
+  let curr = wv.y1;
+  ops.forEach(op => {
+    if (op.p1 > curr + 0.01) addBox3D(wv.x, curr, 0.06, wv.x + wv.t, op.p1, zTop, col);
+    if (op.z1 > 0.07) addBox3D(wv.x, op.p1, 0.06, wv.x + wv.t, op.p2, op.z1, col);
+    if (op.z2 < zTop - 0.01) addBox3D(wv.x, op.p1, op.z2, wv.x + wv.t, op.p2, zTop, col);
+    if (op.isWin) addBox3D(wv.x + 0.04, op.p1, op.z1, wv.x + wv.t - 0.04, op.p2, op.z2, 0x88d4f2, scene, false, 0.35);
+    curr = op.p2;
+  });
+  if (curr < wv.y2 - 0.01) addBox3D(wv.x, curr, 0.06, wv.x + wv.t, wv.y2, zTop, col);
+});
+
+(SPEC.furniture || []).forEach(f => {
+  if (f.is_flat) return;
+  addBox3D(f.x1, f.y1, 0.06, f.x2, f.y2, 0.06 + (f.height || 0.75), 0x8c6239, scene, true);
+});
+
+(SPEC.garden || []).forEach(g => {
+  if (g.type === 'pool' || g.type === 'ofuro') {
+    addBox3D(g.x1, g.y1, 0.02, g.x2, g.y2, 0.12, 0x26c6da, scene, false);
+  } else if (g.type === 'deck') {
+    addBox3D(g.x1, g.y1, 0.02, g.x2, g.y2, 0.08, 0x9c6434, scene, false);
+  } else if (g.type === 'pergola') {
+    addBox3D(g.x1, g.y1, 2.65, g.x2, g.y2, 2.80, 0x6b4222, scene, true);
+  } else if (g.type === 'tree') {
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 2.0, 12), new THREE.MeshStandardMaterial({color: 0x5c3a1e}));
+    trunk.position.copy(to3D(g.cx, g.cy, 1.0));
+    trunk.castShadow = true;
+    scene.add(trunk);
+    const canopy = new THREE.Mesh(new THREE.SphereGeometry(g.r || 0.6, 16, 14), new THREE.MeshStandardMaterial({color: 0x2e6f28}));
+    canopy.position.copy(to3D(g.cx, g.cy, 2.4));
+    canopy.castShadow = true;
+    scene.add(canopy);
+  }
+});
+
+const roofGroup = new THREE.Group();
+scene.add(roofGroup);
+(SPEC.rooms || []).forEach(rm => {
+  if (rm.is_indoor !== false) {
+    addBox3D(rm.x1 - 0.15, rm.y1 - 0.15, 2.96, rm.x2 + 0.15, rm.y2 + 0.15, 3.10, 0xe8e3d9, roofGroup, true);
+  }
+});
+if (SPEC.water_tank) {
+  const wt = SPEC.water_tank;
+  const enc = wt.enclosure;
+  if (enc) addBox3D(enc.x1, enc.y1, enc.z1, enc.x2, enc.y2, enc.z2, wallColor, roofGroup, true);
+  const cyl = new THREE.Mesh(
+    new THREE.CylinderGeometry(wt.radius * 0.92, wt.radius * 0.82, wt.height, 24),
+    new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3 })
+  );
+  cyl.position.copy(to3D(wt.cx, wt.cy, wt.base_z + wt.height * 0.5));
+  cyl.castShadow = true;
+  roofGroup.add(cyl);
+}
+if (SPEC.sustainability && SPEC.sustainability.solar_pv) {
+  const ab = SPEC.sustainability.solar_pv.array_bounds;
+  addBox3D(ab.x1, ab.y1, ab.z, ab.x2, ab.y2, ab.z + 0.08, 0x1e3a8a, roofGroup, true);
+}
+
+function toggleRoof(visible) {
+  roofGroup.visible = visible;
+}
+
+const sunOrb = new THREE.Mesh(new THREE.SphereGeometry(0.95, 24, 24), new THREE.MeshBasicMaterial({ color: 0xffdd55 }));
+const moonOrb = new THREE.Mesh(new THREE.SphereGeometry(0.70, 24, 24), new THREE.MeshBasicMaterial({ color: 0xcbd5e1 }));
+scene.add(sunOrb);
+scene.add(moonOrb);
+
+const dirLight = new THREE.DirectionalLight(0xfff6e5, 1.35);
+dirLight.castShadow = true;
+dirLight.shadow.mapSize.width = 2048;
+dirLight.shadow.mapSize.height = 2048;
+dirLight.shadow.camera.near = 1;
+dirLight.shadow.camera.far = 90;
+const dCam = Math.max(lotW, lotL) * 0.95;
+dirLight.shadow.camera.left = -dCam;
+dirLight.shadow.camera.right = dCam;
+dirLight.shadow.camera.top = dCam;
+dirLight.shadow.camera.bottom = -dCam;
+dirLight.target.position.set(lotW * 0.5, 0, lotL * 0.5);
+scene.add(dirLight);
+scene.add(dirLight.target);
+
+const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x3b692f, 0.55);
+scene.add(hemiLight);
+
+const nightLights = [];
+(SPEC.rooms || []).forEach(rm => {
+  if (rm.is_indoor !== false) {
+    const pl = new THREE.PointLight(0xffb76b, 0.0, 6.5);
+    pl.position.copy(to3D((rm.x1+rm.x2)*0.5, (rm.y1+rm.y2)*0.5, 2.5));
+    scene.add(pl);
+    nightLights.push(pl);
+  }
+});
+
+let currentSeasonIdx = 0;
+let currentHour = 10.0;
+let isPlaying = true;
+let cycleAllSeasons = false;
+
+function computeAstroPos(declDeg, hourSolar) {
+  const lat = LAT_DEG * Math.PI / 180.0;
+  const decl = declDeg * Math.PI / 180.0;
+  const H = ((hourSolar - 12.0) * 15.0) * Math.PI / 180.0;
+  const sinAlt = Math.max(-1, Math.min(1, Math.sin(lat)*Math.sin(decl) + Math.cos(lat)*Math.cos(decl)*Math.cos(H)));
+  const alt = Math.asin(sinAlt);
+  const vEast = -Math.cos(decl) * Math.sin(H);
+  const vNorth = Math.sin(decl)*Math.cos(lat) - Math.cos(decl)*Math.sin(lat)*Math.cos(H);
+  const azTrue = (Math.atan2(vEast, vNorth) * 180.0 / Math.PI + 360.0) % 360.0;
+  const azPlan = (azTrue - NORTH_ANGLE_DEG + 360.0) % 360.0;
+  const azRad = azPlan * Math.PI / 180.0;
+  return {
+    altDeg: alt * 180.0 / Math.PI,
+    azPlanDeg: azPlan,
+    dx: Math.sin(azRad) * Math.cos(alt),
+    dy: Math.cos(azRad) * Math.cos(alt),
+    dz: Math.sin(alt)
+  };
+}
+
+function updateAstronomy() {
+  const s = SEASONS[currentSeasonIdx];
+  const sunP = computeAstroPos(s.decl_sun, currentHour);
+  const moonHour = (currentHour + 12.0) % 24.0;
+  const moonP = computeAstroPos(s.decl_moon, moonHour);
+
+  const orbitR = Math.max(lotW, lotL) * 1.15;
+  const cx = lotW * 0.5;
+  const cy = lotL * 0.5;
+
+  sunOrb.position.copy(to3D(cx + sunP.dx * orbitR, cy + sunP.dy * orbitR, sunP.dz * orbitR));
+  moonOrb.position.copy(to3D(cx + moonP.dx * orbitR, cy + moonP.dy * orbitR, moonP.dz * orbitR));
+  sunOrb.visible = sunP.altDeg > -2;
+  moonOrb.visible = moonP.altDeg > -2;
+
+  const hInt = Math.floor(currentHour);
+  const mInt = Math.floor((currentHour - hInt) * 60);
+  const hStr = String(hInt).padStart(2, '0') + ':' + String(mInt).padStart(2, '0') + 'h';
+
+  if (sunP.altDeg > 2.0) {
+    dirLight.position.copy(sunOrb.position);
+    const isGolden = sunP.altDeg < 22.0;
+    dirLight.color.setHex(isGolden ? 0xffaa55 : 0xfff7e8);
+    dirLight.intensity = isGolden ? 1.05 : 1.40;
+    hemiLight.intensity = 0.58;
+    scene.background.setHex(isGolden ? 0xd99b66 : 0x7ec0ee);
+    nightLights.forEach(l => l.intensity = 0.0);
+
+    document.getElementById('body-active').innerHTML = `☀️ Sol (${s.name.split(' ')[0]})`;
+    document.getElementById('alt-az-txt').textContent = `Altitude Solar: ${sunP.altDeg.toFixed(1)}° | Azimute: ${sunP.azPlanDeg.toFixed(1)}°`;
+    const face = sunP.azPlanDeg < 45 || sunP.azPlanDeg > 315 ? 'Fachada Norte (Fundos/Lazer)' :
+                 (sunP.azPlanDeg < 135 ? 'Fachada Leste (Sol da Manhã)' :
+                 (sunP.azPlanDeg < 225 ? 'Fachada Sul (Frontal)' : 'Fachada Oeste (Sol da Tarde)'));
+    document.getElementById('facade-insolation').textContent = `Incidência direta principal: ${face}`;
+    document.getElementById('clock-txt').textContent = `${hStr} (Dia)`;
+  } else {
+    const activeMoonPos = moonP.altDeg > 2 ? moonOrb.position : to3D(cx - 8, cy - 8, 14);
+    dirLight.position.copy(activeMoonPos);
+    dirLight.color.setHex(0x7aa2f7);
+    dirLight.intensity = 0.42;
+    hemiLight.intensity = 0.16;
+    scene.background.setHex(0x0b1220);
+    nightLights.forEach(l => l.intensity = 0.85);
+
+    document.getElementById('body-active').innerHTML = `🌙 Lua Cheia (${s.name.split(' ')[0]})`;
+    document.getElementById('alt-az-txt').textContent = `Altitude Lunar: ${Math.max(5, moonP.altDeg).toFixed(1)}° | Azimute Lunar: ${moonP.azPlanDeg.toFixed(1)}°`;
+    document.getElementById('facade-insolation').textContent = `Iluminação noturna ativa + Luar projetando sombras suaves`;
+    document.getElementById('clock-txt').textContent = `${hStr} (Noite)`;
+  }
+}
+
+function setSeason(idx, btn) {
+  currentSeasonIdx = idx;
+  document.querySelectorAll('.season-btn').forEach((b, i) => {
+    if (i < 4) b.classList.toggle('active', i === idx);
+  });
+  updateAstronomy();
+}
+
+function toggleCycle4Seasons(btn) {
+  cycleAllSeasons = !cycleAllSeasons;
+  btn.classList.toggle('active', cycleAllSeasons);
+  if (cycleAllSeasons && !isPlaying) togglePlay();
+}
+
+function togglePlay() {
+  isPlaying = !isPlaying;
+  document.getElementById('play-btn').textContent = isPlaying ? '⏸ Pausar' : '▶ Animar Sol/Lua';
+}
+
+function onSlider(val) {
+  currentHour = parseFloat(val);
+  updateAstronomy();
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  if (isPlaying) {
+    currentHour += 0.035;
+    if (currentHour >= 24.0) {
+      currentHour = 0.0;
+      if (cycleAllSeasons) {
+        const nextIdx = (currentSeasonIdx + 1) % 4;
+        setSeason(nextIdx, document.querySelectorAll('.season-btn')[nextIdx]);
+      }
+    }
+    document.getElementById('hour-slider').value = currentHour;
+    updateAstronomy();
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+updateAstronomy();
+animate();
+</script>
+</body>
+</html>
